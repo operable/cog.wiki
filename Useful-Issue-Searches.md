@@ -1,0 +1,3 @@
+* [All release blockers](https://github.com/operable/cog/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Arelease-blocker)
+* [All non-docs release blockets](https://github.com/operable/cog/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Arelease-blocker+-label%3Adocs)
+* [All blocker candidates](https://github.com/operable/cog/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Acandidate)
