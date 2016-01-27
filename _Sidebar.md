@@ -10,6 +10,9 @@
 * [[First things first]]
 * [[Bundles]]
 
+**Contributing**
+
+
 **Use cases**
 
 * [[I need to find gifs]]
