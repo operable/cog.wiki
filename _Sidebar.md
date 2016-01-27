@@ -12,6 +12,7 @@
 
 **Contributing**
 
+* [[Useful Issue Searches]]
 
 **Use cases**
 
