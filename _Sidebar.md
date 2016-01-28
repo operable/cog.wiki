@@ -24,6 +24,10 @@
 * [[What is a bundle]]
 * [[How can I make a bundle?]]
 
+**HTTP API**
+
+* [[Overview]]
+
 **Troubleshooting**
 
 * [[How does Cog work?]]
