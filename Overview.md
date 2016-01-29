@@ -4,7 +4,62 @@ basic [REST](https://en.wikipedia.org/wiki/Representational_state_transfer)
 principals in designing the API so HTTP verbs and resource URIs should be used
 as expected.
 
-## Authentication
+# Requests and Responses
+
+The API expects all request and response bodies to be in JSON, meaning you
+should always use the `Content-Type: application/json` and `Accepts:
+application/json` when making requests.
+
+We also follow a convention for the format of resources in requests and
+responses. Each resource will be namespaced by a top-level key, which will be
+singular for a single object resource or plural for a list of resources. For
+example, when retriving a list of users the response body will look like:
+
+```
+GET /v1/users
+
+{
+  "users": [
+    {
+      "email_address": "cog@localhost",
+      "first_name": "Cog",
+      "id": "e82cfec9-0a56-4162-8793-34fbc43a91d1",
+      "last_name": "Administrator",
+      "username": "admin"
+    }
+  ]
+}
+```
+
+While a single resource will look like:
+
+```
+GET /v1/users/e82cfec9-0a56-4162-8793-34fbc43a91d1
+
+{
+  "user": {
+    "email_address": "cog@localhost",
+    "first_name": "Cog",
+    "id": "e82cfec9-0a56-4162-8793-34fbc43a91d1",
+    "last_name": "Administrator",
+    "username": "admin"
+  }
+}
+```
+
+Also when sending a resource in a request body, you'll always want to
+namespace the resource.
+
+Errors are also sent like a resource. If the request resulted in a error,
+you'll receive a response like the following:
+
+```
+{
+  "error": "Something went wrong"
+}
+```
+
+# Authentication
 
 Almost all API requests require an Authorization token. To get one make the
 following request with your username and password:

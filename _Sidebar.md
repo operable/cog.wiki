@@ -27,6 +27,7 @@
 **HTTP API**
 
 * [[Overview]]
+* [[Users]]
 
 **Troubleshooting**
 
