@@ -1,1 +1,1 @@
-* GitHub Issues so we can dog food while we work through Cog issues
+* `@cog github issues` so we can dog food while we work through Cog issues
