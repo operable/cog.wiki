@@ -1,0 +1,73 @@
+As a chatops bot, commands are central to Cog. After all, without commands, Cog wouldn't actually do anything! Let's take a look at exactly what commands are, how they are organized, and how they are managed.
+
+Let's start with an example. If I type the following into Slack:
+
+```
+!operable:help
+```
+
+I should receive a response that looks something like this:
+
+```
+I know about these commands:
+
+ * date:date
+ * github:prs
+ * github:repo
+ * operable:bundle
+ * operable:echo
+ * operable:filter
+ * operable:greet
+ * operable:group
+ * operable:help
+ * operable:max
+ * operable:min
+ * operable:permissions
+ * operable:role
+ * operable:rules
+ * operable:sort
+ * operable:sum
+ * operable:table
+ * operable:thorn
+ * operable:unique
+ * operable:wc
+
+ Try calling `operable:help COMMAND` to find out more.
+```
+
+I have just executed the `help` command from the `operable` command bundle. From the response, I can see that the system currently has three bundles installed (`date`, `github`, and `operable`), each of which contains one or more commands. The `date` bundle contains a single command (also named `date`), the `github` bundle contains a `prs` and a `repo` command, and the `operable` bundle contains a great deal of commands, one of which is the `help` command we just invoked.
+
+# Commands
+
+If you view your chatbot as a kind of "shared command line", then commands are like the executables in your terminal. In fact, you might recognize several commands from the `operable` namespace above from your everyday terminal usage: `echo`, `wc`, `sort`, etc.
+
+# Bundles
+
+Let's say that you've written some new chat commands for Cog. You  have one command that spins up new machines in AWS and another that terminates machines.
+
+These commands are clearly related functionally; you probably won't use one without the other, after all. They also probably share a good bit of library and / or dependency code. It would be nice to have a way to package up these commands in a way that reflects this.
+
+Enter **bundles**, the packaging unit for commands. Bundles contain all the code for the commands within, including dependencies and library code. They also carry metadata about the commands, including documentation, details about the various options each command recognizes, configuration that affects how the commands behave in [execution pipelines](), and even formatting templates, which allow the results of commands to be presented in the best possible way for the chat system you use.
+
+## Permissions and Rules
+
+Bundles also contain an initial set of permissions and authorization rules for their commands. When a bundle is installed, these permissions and accompanying rules are automatically created in the Cog system. These can be used as-is, or can be modified by Cog operators in whatever way suits their organization best.
+
+Recall that permissions are namespaced to the bundle they originate from, so installing a bundle's permissions will never conflict with any existing authorization system configurations you may have made. No users are automatically assigned any of these permissions, either.
+
+## Example: The `operable` Bundle
+
+The `operable` bundle is a unique bundle, in that it is effectively built into the bot (in code, you will see it referred to as the "embedded bundle"). All Cog instances will have this bundle installed automatically, and this is how the core permissions and authorization rules of the system come to be installed.
+
+# Implementation Details
+
+Bundles may take one of two forms. The first, which we'll call a "standard" bundle, is simply a standard `zip` file with the extension `.cog` which has a few metadata files that describe the bundle's contents. This is the form you'll use if you have custom code to implement your chat commands; that custom code will be packaged up and distributed in the bundle.
+
+```
+my_bundle
+  |__ config.json
+  |__ manifest.json
+  |__ <other files and directories as needed>
+```
+
+The other form of bundle is a "simple" bundle, which is essentially just the `config.json` file from the "standard" bundle. This form of bundle can be used to expose executables that are already on the system path, which may be installed from OS packages or standard configuration management routes. For instance, exposing the standard `ping` utility as a chat command would be as simple as writing the correct `config.json` file for it, without writing any actual code.
