@@ -4,7 +4,7 @@ Now that you know what a Cog bundle is. How do you build one? There are two diff
 These are the simplest type of command bundles consisting only of a config.json file and must contain a minimum set of data. These are bundles that allow native commands to be used by Cog.
 
 For example, here is what the date.json file would look like:
-json```
+```
 {
   "commands": [
     {
