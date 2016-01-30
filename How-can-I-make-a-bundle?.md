@@ -38,9 +38,9 @@ For example, here is what the date.json file would look like:
 * "commands": list of commands that come in the bundle. It is possible to have a group of commands under the same bundle. Each command in the list must contain the following:
   - "version"
   - "options"
-     ``"type": Possible commands types: "int", "bool", "string"
-     ``"required": true or false. This is whether or not this option is a required input for execution
-     ``"name": the option name
+     - "type": Possible commands types: "int", "bool", "string"
+     - "required": true or false. This is whether or not this option is a required input for execution
+     - "name": the option name
   - "name": The command name
   - "env_vars": Any necessary environment variables that should be set
   - "executable": Where on the system the executable is located
