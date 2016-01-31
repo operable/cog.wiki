@@ -15,29 +15,24 @@ Options work in a similar manner. Note with options, you must set the options in
   * COG_OPT_ID="123"
 
 There are other Cog specific variables that are available for use within any commands. The following can be accessed from the Cog environment.
+  * HOME: A string containing the home location on the system executing the commands. Example, "/home/relay".
+  * USER: A string containing the user name logged in for executing Cog. Example, "sysadmin".
+  * LANG: A string containing the default language being used on the system. Example, "en_US.UTF-8"
   * COG_BUNDLE: A string containing the bundle name of the command being executed. Example: "operable".
   * COG_COMMAND: A string containing the command name being executed. Example: "mycommand".
   * COG_CHAT_HANDLE: A string containing the chat handle of the user attempting to execute the command. Example: "imbriaco".
   * COG_PIPELINE_ID: A string containing the UUID of the pipeline that the command communication is transporting over. Example: "374643c4-3f48-4e60-8c4f-671e3a11c06b".
-  * HOME: A string containing the home location on the system executing the commands. Example, "/home/relay".
-  * USER: A string containing the user name logged in for executing Cog. Example, "sysadmin".
-  * LANG: A string containing the default language being used on the system. Example, "en_US.UTF-8"
 
 ## Skinny
 These are the simplest type of command bundles consisting only of a config.json file and must contain a minimum set of data. Skinny bundles and commands do not accept any options or arguments. The only exception are environment variables. Skinny commands are able to access Cog acceptable environment variables. 
+
 For example, here is what the date.json file would look like:
 ```
 {
   "commands": [
     {
       "version": "0.0.1",
-      "options": [
-        {
-          "type": "string",
-          "required": false,
-          "name": "format"
-        }
-      ],
+      "options": [],
       "name": "date",
       "env_vars": {},
       "executable": "/bin/date",
@@ -76,36 +71,5 @@ For example, here is what the date.json file would look like:
   - "type": The type of bundle
   - "install": This is the command that should be executed in order to install the command for use.
 
-
 ## Full-figured
 **Full-figured** commands are commands that can be written using any language of choice. Languages that have been tested so far: Python, Ruby, and bash.
-
-## Variables
-
-Cog provides a pristine environment to the executable that is called, with only `USER`, `HOME`, and `LANG`
-  allowed to leak from Cog's environment. Additional environment variables may also be set in the Cog
-  configuration file for inclusion in the execution environment. If any of the pass-through variables are set
-  in the configuration file, those values override the inherited values from Cog's environment.
-
-  In addition, there are a number of Cog-specific variables that are provided for all commands:
-
-  ### Arguments
-
-  * COG_ARGC=3
-  * COG_ARGV_0="foo"
-  * COG_ARGV_1="bar"
-  * COG_ARGV_2="baz"
-
-  ### Options
-
-  * COG_OPTS="verbose,force,id"
-  * COG_OPT_VERBOSE="true"
-  * COG_OPT_FORCE="true"
-  * COG_OPT_ID="123"
-
-  ### Other Variables
-
-  * COG_BUNDLE="operable"
-  * COG_COMMAND="my_script"
-  * COG_CHAT_HANDLE="imbriaco"
-  * COG_PIPELINE_ID="374643c4-3f48-4e60-8c4f-671e3a11c06b"
