@@ -1,4 +1,4 @@
-Now that you know what a Cog bundle is. How do you build one? There are two different types of command bundles: **skinny** and **full-figured**. Both command types are able to access Cog acceptable environment variables.
+Now that you know what a Cog bundle is. How do you build one? There are two different types of command bundles: **skinny** and **full-figured**. that can be written using any language of choice. Languages that have been tested so far: Python and Ruby. Bundles all have access to the Cog acceptable environment variables. 
 
 ## What is a Cog acceptable environment variable?
 
@@ -23,35 +23,38 @@ There are other Cog specific variables that are available for use within any com
   * COG_CHAT_HANDLE: A string containing the chat handle of the user attempting to execute the command. Example: "imbriaco".
   * COG_PIPELINE_ID: A string containing the UUID of the pipeline that the command communication is transporting over. Example: "374643c4-3f48-4e60-8c4f-671e3a11c06b".
 
-## Skinny
-These are the simplest type of command bundles consisting only of a config.json file and must contain a minimum set of data. Skinny bundles and commands do not accept any options or arguments. The only exception are environment variables. Skinny commands are able to access Cog acceptable environment variables. 
+## Skinny Bundles
+These are the simplest type of command bundles consisting only of a config.json file and must contain a minimum set of data. Skinny bundles consist of commands that can be executed via an executable that is able to access Cog acceptable environment variables. The executables are not apart of the skinny bundle, but are managed separately by the system administrator. When executing skinny commands, the system administrator should take care to ensure that the executable is where the json file expects it to be and that it uses the Cog environment variables for accessing arguments and options.
 
-For example, here is what the date.json file would look like:
+For example, here is an example of what a secured_ping.json file would look like. The `sping.sh` script is placed in `/home/relay/bin` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not apart of the bundle, so an administrator can change the script as much as they need to as long as they don't change the inputs that are expected in the command.
 ```
 {
   "commands": [
     {
       "version": "0.0.1",
       "options": [],
-      "name": "date",
+      "name": "sping",
       "env_vars": {},
-      "executable": "/bin/date",
+      "executable": "/home/relay/bin/sping.sh",
       "enforcing": false,
       "rules": [],
       "permissions": [],
-      "documentation": "date - Returns current system date",
+      "documentation": "ping <host> - send ICMP ECHO_REQUEST packets to network hosts 3 times",
       "calling_convention": "bound"
     }
   ],
   "bundle": {
-    "name": "date",
+    "name": "secured_ping",
     "type": "foreign",
-    "install": "/usr/bin/touch /tmp/date.installed"
+    "install": "/usr/bin/touch /tmp/sping.installed"
   }
 }
 ```
 
-### Description of fields
+## Full-figured Bundles
+**Full-figured** bundles are much like **skinny** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands. So it's a bit more than just a JSON file. The working directory for the commands in this type of bundle is set to bundle directory set in the JSON configuration file (`bundle_dir`). An example, of this type of bundle is the AWS bundle located here: <link to mist github repo>.
+
+## Description of JSON fields
 * "commands": list of commands that come in the bundle. It is possible to have a group of commands under the same bundle. Each command in the list must contain the following:
   - "version"
   - "options"
@@ -71,5 +74,3 @@ For example, here is what the date.json file would look like:
   - "type": The type of bundle
   - "install": This is the command that should be executed in order to install the command for use.
 
-## Full-figured
-**Full-figured** commands are commands that can be written using any language of choice. Languages that have been tested so far: Python, Ruby, and bash.
