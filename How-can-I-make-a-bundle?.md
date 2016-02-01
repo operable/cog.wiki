@@ -1,4 +1,4 @@
-Now that you know what a Cog bundle is. How do you build one? There are two different types of command bundles: **skinny** and **full-figured**. that can be written using any language of choice. Languages that have been tested so far: Python and Ruby. Bundles all have access to the Cog acceptable environment variables. 
+Now that you know what a Cog bundle is, how do you build one? There are two different types of command bundles: **skinny** and **full-figured**. Bundles can be written using any language of choice. Languages that have been tested so far: Python and Ruby. Bundles all have access to the Cog acceptable environment variables. 
 
 ## What is a Cog acceptable environment variable?
 
@@ -55,23 +55,25 @@ For example, here is an example of what a secured_ping.json file would look like
 **Full-figured** bundles are much like **skinny** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands. So it's a bit more than just a JSON file. The working directory for the commands in this type of bundle is set to bundle directory set in the JSON configuration file (`bundle_dir`). An example, of this type of bundle is the AWS bundle located here: <link to mist github repo>.
 
 ## Description of JSON fields
-* "commands": list of commands that come in the bundle. It is possible to have a group of commands under the same bundle. Each command in the list must contain the following:
-  - "version"
-  - "options"
-     - "type": Possible commands types: "int", "bool", "string"
-     - "required": true or false. This is whether or not this option is a required input for execution
-     - "name": the option name
-  - "name": The command name
-  - "env_vars": Any necessary environment variables that should be set
-  - "executable": Where on the system the executable is located
-  - "enforcing": true or false. This is set to true if you must have permissions in order to execute this command, if set to true, you must have rules and permissions populated
-  - "rules": the set of rules that allow a user must have in order to execute this command
-  - "permissions": the set of permissions that a user must have in order to execute this command
-  - "documentation": A short help description
-  - "templates": A list of template locations for accessing when displaying results in Cog.
-  - "calling_convention": "bound" or "all". This comes into play when pipelining commands together. If "all" is selected all the output is available to the next calling command, otherwise it is bound to only a small subset of data
 * "bundle": The general bundle information
   - "name": The name of the bundle
   - "type": The type of bundle
   - "install": This is the command that should be executed in order to install the command for use.
+  - "uninstall": This is the command that should be executed in order to uninstall the command.
+* "rules": the set of rules that allow a user must have in order to execute this command
+* "permissions": the set of permissions that a user must have in order to execute this command
+* "templates": A list of template locations for accessing when displaying results in Cog.
+* "commands": list of commands that come in the bundle. It is possible to have a group of commands under the same bundle. Each command in the list must contain the following:
+  - "name": The command name
+  - "version"
+  - "documentation": A short help description
+  - "env_vars": Any additional environment variables that are necessary for execution
+  - "options"
+     - "type": Possible commands types: "int", "bool", "string"
+     - "required": true or false. This is whether or not this option is a required input for execution
+     - "name": the option name
+     - "short_flag": the single character equivalent for this option
+  - "executable": Where on the system the executable is located
+  - "enforcing": true or false. This is set to true if you must have permissions in order to execute this command, if set to true, you must have rules and permissions populated
+  - "calling_convention": "bound" or "all". This comes into play when pipelining commands together. If "all" is selected all the output is available to the next calling command, otherwise it is bound to only a small subset of data
 
