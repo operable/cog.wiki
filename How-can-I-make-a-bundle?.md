@@ -64,7 +64,7 @@ Here is a layout of the possible fields in the required JSON file and how you us
   - "uninstall": string; This is the command that should be executed in order to uninstall the command.
 * "rules": array of strings; the set of rules that allow a user must have in order to execute this command; Format should be as follows: "when command is \<bundle name\>:\<command name\> \[with option[\<some option\>] == \<some regular expression\>\] must have \<bundle name\>:\<permission name\>"
 * "permissions": array of strings; the set of permissions that a user must have in order to execute this command. Format should be as follows: "\<bundle name\>:\<permission name\>"
-* "templates": array of strings; These are the template locations for use when displaying results in Cog.
+* "templates": key-value pairs; The keys are the command names and the values are the filenames and locations of the templates used for displaying results.
 * "commands": array of objects; list of commands that come in the bundle. It is possible to have a single command or a group of commands under the same bundle. Each command in the list must contain the following:
   - "name": The command name
   - "version"
