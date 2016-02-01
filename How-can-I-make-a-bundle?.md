@@ -68,6 +68,7 @@ For example, here is an example of what a secured_ping.json file would look like
   - "rules": the set of rules that allow a user must have in order to execute this command
   - "permissions": the set of permissions that a user must have in order to execute this command
   - "documentation": A short help description
+  - "templates": A list of template locations for accessing when displaying results in Cog.
   - "calling_convention": "bound" or "all". This comes into play when pipelining commands together. If "all" is selected all the output is available to the next calling command, otherwise it is bound to only a small subset of data
 * "bundle": The general bundle information
   - "name": The name of the bundle
