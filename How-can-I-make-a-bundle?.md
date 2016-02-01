@@ -52,7 +52,7 @@ For example, here is an example of what a secured_ping.json file would look like
 ```
 
 ## Full-figured Bundles
-**Full-figured** bundles are much like **skinny** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands. So it's a bit more than just a JSON file. The working directory for the commands in this type of bundle is set to bundle directory set in the JSON configuration file (`bundle_dir`). An example, of this type of bundle is the AWS bundle located here: <link to mist github repo>.
+**Full-figured** bundles are much like **skinny** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. As a result, the commands are managed under Relay and the working directory for the commands in this type of bundle is set within Relay. An example of this type of bundle is the AWS bundle located here: https://github.com/operable/mist.
 
 ## Description of JSON fields
 * "bundle": The general bundle information
