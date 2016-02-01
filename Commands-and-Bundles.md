@@ -71,3 +71,5 @@ my_bundle
 ```
 
 The other form of bundle is a "simple" bundle, which is essentially just the `config.json` file from the "standard" bundle. This form of bundle can be used to expose executables that are already on the system path, which may be installed from OS packages or standard configuration management routes. For instance, exposing the standard `ping` utility as a chat command would be as simple as writing the correct `config.json` file for it, without writing any actual code.
+
+It should be noted that "simple" bundles can still be configured to accept arguments and options, but these will be exposed to the command code via environment variables. The `config.json` file thus serves to describe the command to Cog, to ensure that the proper permissions and rules are in place for the use of the command, and to instruct Cog how to interpret and expose invocation options to the command.
