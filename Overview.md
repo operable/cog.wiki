@@ -11,13 +11,16 @@ should always use the `Content-Type: application/json` and `Accepts:
 application/json` when making requests.
 
 We also follow a convention for the format of resources in requests and
-responses. Each resource will be namespaced by a top-level key, which will be
-singular for a single object resource or plural for a list of resources. For
-example, when retriving a list of users the response body will look like:
+responses. When retrieving a resource the response body will be formatted as a
+JSON object with a top-level key matching the name of the resource. A singular
+noun is used when returning a single object a plural noun for an array of
+objects. For example, when retriving a list of users the response body will
+look like:
 
 ```
 GET /v1/users
 
+Response Body:
 {
   "users": [
     {
@@ -36,6 +39,7 @@ While a single resource will look like:
 ```
 GET /v1/users/e82cfec9-0a56-4162-8793-34fbc43a91d1
 
+Response Body:
 {
   "user": {
     "email_address": "cog@localhost",
@@ -48,14 +52,55 @@ GET /v1/users/e82cfec9-0a56-4162-8793-34fbc43a91d1
 ```
 
 Also when sending a resource in a request body, you'll always want to
-namespace the resource.
+include the top-level key matching the resource name, like so:
+
+```
+POST /v1/users
+
+Request Body:
+{
+  "user": {
+    "email_address": "patrick@operable.io",
+    "first_name": "Patrick",
+    "last_name": "Van Stee",
+    "username": "vanstee",
+    "password": "ilikecats"
+  }
+}
+
+Response Body:
+{
+  "user": {
+    "email_address": "patrick@operable.io",
+    "first_name": "Patrick",
+    "id": "750be0da-938d-4a45-abce-57aaae3e70e5",
+    "last_name": "Van Stee",
+    "username": "vanstee",
+  }
+}
+```
 
 Errors are also sent like a resource. If the request resulted in a error,
 you'll receive a response like the following:
 
 ```
+POST /v1/users
+
+Request Body:
 {
-  "error": "Something went wrong"
+  "user": {
+    "email_address": "patrick@operable.io",
+    "first_name": "Patrick",
+    "last_name": "Van Stee",
+    "username": "vanstee",
+  }
+}
+
+Response Body:
+{
+  "errors": {
+    "password": ["can't be blank"],
+  }
 }
 ```
 
@@ -66,7 +111,8 @@ following request with your username and password:
 
 ```
 curl -X POST \
-  --data "username=admin&password=password" \
+  --data-urlencode "username=admin" \
+  --data-urlencode "password=password" \
   http://localhost:4000/v1/token
 
 {

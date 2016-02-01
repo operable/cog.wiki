@@ -26,8 +26,9 @@ returned.
 Displays all current users.
 
 ```
-curl http://localhost:4000/v1/users                                          
+GET /v1/users                                          
 
+Response Body:
 {
   "users": [
     {
@@ -46,8 +47,9 @@ curl http://localhost:4000/v1/users
 Shows a specific user by id.
 
 ```
-curl http://localhost:4000/v1/users/a09abf6f-79b6-43fe-8a58-1681b2bb618c
+GET /v1/users/a09abf6f-79b6-43fe-8a58-1681b2bb618c
 
+Response Body:
 {
   "user": {
     "username": "admin",
@@ -63,29 +65,29 @@ curl http://localhost:4000/v1/users/a09abf6f-79b6-43fe-8a58-1681b2bb618c
 
 Creates a new user. The following attributes can be set:
 
-```
-ATTRIBUTE      TYPE    REQUIRED
-first_name     string  true
-last_name      string  true
-email_address  string  true
-username       string  true
-password       string  true
-```
+| Attribute     | Type   | Required |
+| ------------- | ------ | -------- |
+| first_name    | string | true     |
+| last_name     | string | true     |
+| email_address | string | true     |
+| username      | string | true     |
+| password      | string | true     |
 
 ```
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -d '{
-        "user": {
-          "first_name": "John",
-          "last_name": "Jingleheimer Schmidt",
-          "email_address": "jonh@jingleheimer.com",
-          "username": "jingleheimer",
-          "password": "s3rcet"
-        }
-      }' \
-  http://localhost:4000/v1/users
+POST /v1/users
 
+Request Body:
+{
+  "user": {
+    "first_name": "John",
+    "last_name": "Jingleheimer Schmidt",
+    "email_address": "jonh@jingleheimer.com",
+    "username": "jingleheimer",
+    "password": "s3rcet"
+  }
+}
+
+Response Body:
 {
   "user": {
     "email_address": "jonh@jingleheimer.com",
@@ -101,24 +103,24 @@ curl -X POST \
 
 Updates an existing user. The following attributes can be set:
 
-```
-ATTRIBUTE      TYPE    REQUIRED
-first_name     string  false
-last_name      string  false
-email_address  string  false
-username       string  false
-```
+| Attribute     | Type   | Required |
+| ------------- | ------ | -------- |
+| first_name    | string | false    |
+| last_name     | string | false    |
+| email_address | string | false    |
+| username      | string | false    |
 
 ```
-curl -X PATCH \
-  -H "Content-Type: application/json" \
-  -d '{
-        "user": {
-          "first_name": "Jacob"
-        }
-      }' \
-  http://localhost:4000/v1/users/821beaa7-144c-4aca-8caa-ed9913d16013
+PATCH /v1/users/821beaa7-144c-4aca-8caa-ed9913d16013
 
+Request Body:
+{
+  "user": {
+    "first_name": "Jacob"
+  }
+}
+
+Response Body:
 {
   "user": {
     "email_address": "jonh@jingleheimer.com",
@@ -135,5 +137,5 @@ curl -X PATCH \
 Deletes an existing user.
 
 ```
-curl -X DELETE http://localhost:4000/v1/users/821beaa7-144c-4aca-8caa-ed9913d16013
+DELETE /v1/users/821beaa7-144c-4aca-8caa-ed9913d16013
 ```
