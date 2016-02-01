@@ -15,5 +15,5 @@ Cog installation consists of three main components:
   * Erlang 18
     * Note: Erlang _must_ be compiled with the `--enable-dirty-schedulers` flag.
   * libsodium 1.0.8
-* Postgres 9.4 or later. While earlier version of Postgres may work, all of our development and testing is currently against 9.4 and 9.5.
+* Postgres 9.4 or later. While earlier versions of Postgres may work, all of our development and testing is currently against 9.4 and 9.5.
 
