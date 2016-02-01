@@ -1,4 +1,4 @@
-Now that you know what a Cog bundle is, how do you build one? There are two different types of command bundles: **skinny** and **full-figured**. Bundles can be written using any language of choice. Languages that have been tested so far: Python and Ruby. Bundles all have access to the Cog acceptable environment variables. 
+Now that you know what a Cog bundle is, how do you build one? There are two different types of command bundles: **simple** and **standard**. Bundles can be written using any language of choice. Languages that have been tested so far: Python and Ruby. Bundles all have access to the Cog acceptable environment variables. 
 
 ## What is a Cog acceptable environment variable?
 
@@ -23,8 +23,8 @@ There are other Cog specific variables that are available for use within any com
   * COG_CHAT_HANDLE: A string containing the chat handle of the user attempting to execute the command. Example: "imbriaco".
   * COG_PIPELINE_ID: A string containing the UUID of the pipeline that the command communication is transporting over. Example: "374643c4-3f48-4e60-8c4f-671e3a11c06b".
 
-## Skinny Bundles
-These are the simplest type of command bundles consisting only of a JSON file. The JSON file has variables that refer to commands that can be executed via an executable that is able to access Cog acceptable environment variables. The executables are not apart of the managed skinny bundle, but are managed separately by the system administrator. When executing skinny commands, the system administrator should take care to ensure that the executables are where the JSON file expects them to be and that they use the Cog environment variables for accessing arguments and options.
+## Simple Bundles
+These are the simplest type of command bundles consisting only of a JSON file. The JSON file has variables that refer to commands that can be executed via an executable that is able to access Cog acceptable environment variables. The executables are not apart of the managed simple bundle, but are managed separately by the system administrator. When executing simple commands, the system administrator should take care to ensure that the executables are where the JSON file expects them to be and that they use the Cog environment variables for accessing arguments and options.
 
 For example, here is an example of what a secured_ping.json file would look like. The `sping.sh` script is placed in `/home/relay/bin` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not apart of the bundle, so an administrator can change the script as much as they need to as long as they don't change the inputs that are expected in the command.
 ```
@@ -51,8 +51,8 @@ For example, here is an example of what a secured_ping.json file would look like
 }
 ```
 
-## Full-figured Bundles
-**Full-figured** bundles are much like **skinny** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. As a result, the commands are managed under Relay and the working directory for the commands in this type of bundle is set within Relay. An example of this type of bundle is the AWS bundle located here: https://github.com/operable/mist.
+## Standard Bundles
+**Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. As a result, the commands are managed under Relay and the working directory for the commands in this type of bundle is set within Relay. An example of this type of bundle is the AWS bundle located here: https://github.com/operable/mist.
 
 
 ## Description of JSON fields
