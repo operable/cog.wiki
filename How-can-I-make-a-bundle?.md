@@ -52,7 +52,7 @@ For example, here is an example of what a secured_ping.json file would look like
 ```
 
 ## Standard Bundles
-**Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. As a result, the commands are managed under Relay and the working directory for the commands in this type of bundle is set within Relay. An example of this type of bundle is the AWS bundle located here: https://github.com/operable/mist.
+**Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. Standard bundles do include a config.json file that describes the bundle (just like the Simple bundle) as well as a manifest.json that describes what files are in the bundle. Remember these commands are managed under Relay and as a result, the working directory for the commands in this type of bundle is set within Relay. An example of this type of bundle is the AWS bundle located here: https://github.com/operable/mist.
 
 
 ## Description of JSON fields
