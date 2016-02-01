@@ -39,13 +39,13 @@ For example, here is an example of what a secured_ping.json file would look like
       "enforcing": false,
       "rules": [],
       "permissions": [],
-      "documentation": "ping <host> - send ICMP ECHO_REQUEST packets to network hosts 3 times",
+      "documentation": ["ping <host> - send ICMP ECHO_REQUEST packets to network hosts;",
+                        " the packets are sent 3 times"]
       "calling_convention": "bound"
     }
   ],
   "bundle": {
     "name": "secured_ping",
-    "type": "foreign",
     "install": "/usr/bin/touch /tmp/sping.installed"
   }
 }
@@ -54,26 +54,27 @@ For example, here is an example of what a secured_ping.json file would look like
 ## Full-figured Bundles
 **Full-figured** bundles are much like **skinny** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. As a result, the commands are managed under Relay and the working directory for the commands in this type of bundle is set within Relay. An example of this type of bundle is the AWS bundle located here: https://github.com/operable/mist.
 
+
 ## Description of JSON fields
-* "bundle": The general bundle information
-  - "name": The name of the bundle
-  - "type": The type of bundle
-  - "install": This is the command that should be executed in order to install the command for use.
-  - "uninstall": This is the command that should be executed in order to uninstall the command.
-* "rules": the set of rules that allow a user must have in order to execute this command
-* "permissions": the set of permissions that a user must have in order to execute this command
-* "templates": A list of template locations for accessing when displaying results in Cog.
-* "commands": list of commands that come in the bundle. It is possible to have a group of commands under the same bundle. Each command in the list must contain the following:
+Here is a layout of the possible fields in the required JSON file and how you use them.
+* "bundle": string; The general bundle information
+  - "name": string; The name of the bundle
+  - "install": string; This is the command that should be executed in order to install the command for use.
+  - "uninstall": string; This is the command that should be executed in order to uninstall the command.
+* "rules": array of strings; the set of rules that allow a user must have in order to execute this command; Format should be as follows: "when command is <bundle name>:<command name> [[with option[<some option>] == <some regular expression>]] must have <bundle name>:<permission name>"
+* "permissions": array of strings; the set of permissions that a user must have in order to execute this command. Format should be as follows: "<bundle name>:<permission name>"
+* "templates": array of strings; These are the template locations for use when displaying results in Cog.
+* "commands": array of objects; list of commands that come in the bundle. It is possible to have a single command or a group of commands under the same bundle. Each command in the list must contain the following:
   - "name": The command name
   - "version"
-  - "documentation": A short help description
-  - "env_vars": Any additional environment variables that are necessary for execution
-  - "options"
+  - "documentation": array; Each string in the array is a layout of how you would like the help description to look
+  - "env_vars": key-value pairs; Any additional environment variables that are necessary for execution
+  - "options": list of objects;
      - "type": Possible commands types: "int", "bool", "string"
      - "required": true or false. This is whether or not this option is a required input for execution
      - "name": the option name
      - "short_flag": the single character equivalent for this option
-  - "executable": Where on the system the executable is located
+  - "executable": string; Where on the system the executable is located
   - "enforcing": true or false. This is set to true if you must have permissions in order to execute this command, if set to true, you must have rules and permissions populated
   - "calling_convention": "bound" or "all". This comes into play when pipelining commands together. If "all" is selected all the output is available to the next calling command, otherwise it is bound to only a small subset of data
 
