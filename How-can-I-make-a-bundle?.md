@@ -34,11 +34,10 @@ For example, here is an example of what a secured_ping.json file would look like
       "version": "0.0.1",
       "options": [],
       "name": "sping",
-      "env_vars": {},
-      "executable": "/home/relay/bin/sping.sh",
+      "env_vars": {"VPN_USER": "Leia",
+                   "VPN_PASSWD": "Hans"},
+      "executable": "/home/relay/bin/sping.py",
       "enforcing": false,
-      "rules": [],
-      "permissions": [],
       "documentation": ["ping <host> - send ICMP ECHO_REQUEST packets to network hosts;",
                         " the packets are sent 3 times"]
       "calling_convention": "bound"
@@ -47,7 +46,9 @@ For example, here is an example of what a secured_ping.json file would look like
   "bundle": {
     "name": "secured_ping",
     "install": "/usr/bin/touch /tmp/sping.installed"
-  }
+  },
+  "rules": [],
+  "permissions": [],
 }
 ```
 
@@ -77,4 +78,3 @@ Here is a layout of the possible fields in the required JSON file and how you us
   - "executable": string; Where on the system the executable is located
   - "enforcing": true or false. This is set to true if you must have permissions in order to execute this command, if set to true, you must have rules and permissions populated
   - "calling_convention": "bound" or "all". This comes into play when pipelining commands together. If "all" is selected all the output is available to the next calling command, otherwise it is bound to only a small subset of data
-
