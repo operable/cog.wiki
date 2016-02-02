@@ -3,10 +3,10 @@
 |adz|[[https://github.com/operable/adz][Repo]]|Apache 2|
 |carrier|[[https://github.com/operable/carrier][Repo]]|Apache 2|
 |comeonin|[[https://github.com/elixircnx/comeonin][Repo]]| BSD, [[https://github.com/elixircnx/comeonin/blob/358e9287d8ba51dbcb7a1f7cc7f784e1058bb427/LICENSE][Other]]|
-|cowboy|[[https://github.com/ninenines/cowboy][Repo]|[[https://github.com/ninenines/cowboy/blob/dbb636034f20736e16eb9d6c809217c9525b6cbd/LICENSE][Attribution Only]]|
+|cowboy|[[https://github.com/ninenines/cowboy][Repo]]|[[https://github.com/ninenines/cowboy/blob/dbb636034f20736e16eb9d6c809217c9525b6cbd/LICENSE][Attribution Only]]|
 |cowlib|[[https://github.com/ninenines/cowlib][Repo]]|[[https://github.com/ninenines/cowlib/blob/d0cd6dcb338425a24f85f37ab1ba6d9aeaca89bb/LICENSE][Attribution Only]]|
 |decimal|[[https://github.com/ericmj/decimal][Repo]]|[[https://github.com/ericmj/decimal/blob/17e032cac277d6d2187f037d4459faa1ed1c7169/README.md][Apache 2]]|
-|earmark|[[https://github.com/pragdave/earmark][Repo]|[[https://github.com/pragdave/earmark/blob/b94d98f836e60c4a79c34e2174a1af5122742c6d/LICENSE][Apache 2]]|
+|earmark|[[https://github.com/pragdave/earmark][Repo]]|[[https://github.com/pragdave/earmark/blob/b94d98f836e60c4a79c34e2174a1af5122742c6d/LICENSE][Apache 2]]|
 |ecto|||
 |emqttc|||
 |emqttd|||
