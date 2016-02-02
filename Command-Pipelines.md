@@ -168,6 +168,96 @@ It should be noted that `all` commands should be used sparingly, as it can creat
 
 Continuing with the SQL analogy set up in the discussion of the `execution` parameter above, the difference between the `bound` and `all` calling conventions would be similar to the difference between performing a projection of a relation (e.g., `SELECT first_name, last_name FROM users`) and returning all columns of the relation (e.g., `SELECT * FROM users`).
 
+## Variable Substitution
+Recall that the `calling_convention` of a command can either be `all` or `bound`. In the latter case, we select which fields of an incoming result map are available to the command by using variable substitution to bind values from a result to either an option or argument of the command. This technique was used without discussion earlier, but here we take a closer look.
+
+To illustrate, we'll use the `operable:seed` command, which can be used to create arbitrary result maps to feed into a pipeline. Simply pass `seed` a valid JSON string, and the resulting data structure will be passed on to downstream commands.
+
+```
+seed '{"thing":"stuff"}'
+```
+
+```
+{
+  "thing": "stuff"
+}
+```
+
+Using this simple seed data, we can start to experiment with variable binding. Let's use `echo` to return the value of the `thing` key:
+
+```
+seed '{"thing":"stuff"}' | echo $thing
+```
+```
+stuff
+```
+
+Cog has taken the _value_ found at the `thing` key in the result map and binds it to argument 0 of the `echo` command. The result is the same as if you typed `echo stuff` directly.
+
+Cog can bind variables in several positions. We have already seen binding arguments. We can also bind option values:
+
+```
+seed '{"command":"operable:permissions"}' | rules --list --for-command=$command | raw
+```
+```
+[
+  {
+    "rule": "when command is operable:permissions with option[user] == /.*/ must have operable:manage_users",
+    "id": "b0877b77-5c56-4514-bf33-3a1f5d5d8ae8",
+    "command": "operable:permissions"
+  },
+  {
+    "rule": "when command is operable:permissions with option[role] == /.*/ must have operable:manage_roles",
+    "id": "7da40026-aaed-41fb-9e5e-f0148e48444c",
+    "command": "operable:permissions"
+  },
+  {
+    "rule": "when command is operable:permissions with option[group] == /.*/ must have operable:manage_groups",
+    "id": "da83eb97-8d44-4af0-b8a7-bc7abde63622",
+    "command": "operable:permissions"
+  }
+]
+```
+
+Option names themselves can also be bound:
+```
+seed '{"flag":"words"}' | wc --$flag "hello world"
+```
+```
+{
+  "words": 2
+}
+```
+
+Note that commands only have access to the results emitted by the command immediately preceeding them in the pipeline. This command succeeds:
+
+```
+seed '{"flag":"words"}' | wc --$flag "hello world" | echo $words
+```
+```
+2
+```
+
+But this command fails because `wc` does not produce a result map with a `flag` key:
+
+```
+seed '{"flag":"words"}' | wc --$flag "hello world" | echo $flag
+```
+```
+I can't find the variable '$flag'.
+```
+
+You can bind multiple values in an invocation, too:
+
+```
+seed '{"flag":"words","input":"hello world"}' | wc --$flag $input
+```
+```
+{
+  "words": 2
+}
+```
+
 # Redirection
 
 Related to piping output from one command into another is the concept of redirection. On the command line, this can be used to do things like capturing output to a file, e.g., `echo "hello world" > hello.txt`. In the chat domain, we can use redirection to send output to one (or more!) separate chat rooms or users. This can be great for ensuring that everyone that needs to know what's going on is clued in:
