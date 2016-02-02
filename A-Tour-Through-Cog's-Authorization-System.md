@@ -9,7 +9,7 @@ At the core of Cog's authorization system are **rules**. Each time a user issues
 To make things concrete, we'll start with a simple authorization rule. (There is actually a separate rule language that can be used to make rather complex rules, but for now we'll start simple; the details of the rule language are detailed [elsewhere](), and in any event are orthogonal to the authorization system itself.)
 
 ```
-when command is operable:bundles must have operable:manage_commands
+when command is operable:bundle must have operable:manage_commands
 ```
 
 This is the simplest form of rule, and gives us all we need to discuss the authorization system. This rule states, in English, that for a user to execute the `operable:bundles` chat command (which allows users to enable or disable entire bundles of commands at once), they must have the `operable:manage_commands` permission granted to them.
@@ -17,7 +17,7 @@ This is the simplest form of rule, and gives us all we need to discuss the autho
 With that rule in place, let's say I type the following command invocation in my chat application:
 
 ```
-!operable:bundles disable github
+!operable:bundle disable github
 ```
 I'm telling Cog to disable all the commands in the `github` bundle. In order for that command to be executed, Cog must verify, according to the rule above, that I have the `operable:manage_commands` permission. It just so happens that I do, so the command succeeds; now nobody can check how many pull requests are open on their favorite repository.
 
