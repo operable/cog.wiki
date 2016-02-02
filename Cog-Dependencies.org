@@ -14,7 +14,7 @@
 |erlcloud|[[https://github.com/erlcloud/erlcloud][Repo]]|[[https://github.com/erlcloud/erlcloud/blob/e22cce1371a21106bc9b791bef7e8ff0d391c234/COPYRIGHT][Attribution Required]]|
 |esockd|[[https://github.com/emqtt/esockd][Repo]]|[[https://github.com/emqtt/esockd/blob/e6c27801bb5331d064081ef6d6af291a2878038c/README.md][MIT]]|
 |ex_doc|[[https://github.com/elixir-lang/ex_doc][Repo]]|[[https://github.com/elixir-lang/ex_doc/blob/0f3e229beac513c9cf2e02a96b92d2e3d30b1699/LICENSE][Apache 2]|
-|exjsx|[[https://github.com/talentdeficit/exjsx][Repo]|[[https://github.com/talendeficit/exjsx/blob/53db5d995b1b070e3883381e9acb195969137f67/LICENSE][MIT]]|
+|exjsx|[[https://github.com/talentdeficit/exjsx][Repo]]|[[https://github.com/talendeficit/exjsx/blob/53db5d995b1b070e3883381e9acb195969137f67/LICENSE][MIT]]|
 |exml|[[https://github.com/paulgray/exml][Repo]]|[[https://github.com/paulgray/exml/blob/d04d0dfc956bd2bf5d9629a7524c6840eb02df28/LICENSE][MIT]]|
 |fs|[[https://github.com/synrc/fs][Repo]]|[[https://github.com/synrc/fs/blob/812449edbf4c756c54ed2373e1c7353fe74c036a/LICENSE][Attribution Required]]|
 |fumanchu|[[https://github.com/operable/fumanchu][Repo]]|Apache 2|
