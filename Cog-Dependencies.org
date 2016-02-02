@@ -46,7 +46,7 @@
 |poolboy|||
 |porcelain|||
 |postgrex|||
-|probe|https://github.com/operable/probe|Apache 2|
+|probe|[[https://github.com/operable/probe][Repo]]|Apache 2|
 |ranch|||
 |slack|||
 |spanner|[[https://github.com/operable/spanner][Repo]]|Apache 2|
