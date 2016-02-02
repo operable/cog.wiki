@@ -4,7 +4,7 @@ What if you could do the same thing with your chat ops tools? With Cog, you can.
 
 # Pipelines
 
-```
+```sh
 !ec2:list | filter --field="zone" --matches="us-east-1a" | ec2:terminate $instance-id
 ```
 
@@ -34,12 +34,12 @@ Some examples will be illustrative. In each case, we'll pipe the output through 
 
 To show all the rules currently in effect for the `operable:permissions` command, I can execute the following command:
 
-```
+```sh
 rules --list --for-command=operable:permissions | raw
 ```
 
 The response is actually a list of maps, one for each rule. Here, we can see there are three:
-```
+```json
 [
   {
     "rule": "when command is operable:permissions with option[user] == /.*/ must have operable:manage_users",
@@ -61,12 +61,12 @@ The response is actually a list of maps, one for each rule. Here, we can see the
 
 The `echo` command happens to have a `multiple` execution setting. If we were to add it to our pipeline, we would expect it to be executed 3 times (once for each input).
 
-```
+```sh
 rules --list --for-command=operable:permissions | echo $rule | raw
 ```
 
 This is exactly what we get:
-```
+```json
 [
   {
     "body": [
@@ -91,12 +91,12 @@ This is exactly what we get:
 On the other hand, a command like `operable:unique` has a `once` execution setting. As such, we would expect it to be run a single time using all previous results as a single input set.
 
 First, let's just echo the command a rule applies to:
-```
+```sh
 rules --list --for-command=operable:permissions | echo $command | raw
 ```
 
 Since all rules are from the same command, we simply get the command name repeated for as many times as there are rules:
-```
+```json
 [
   {
     "body": [
@@ -118,11 +118,11 @@ Since all rules are from the same command, we simply get the command name repeat
 
 Now, we add `operable:unique` to the pipeline.
 
-```
+```sh
 rules --list --for-command=operable:permissions | echo $command | unique | raw
 ```
 
-```
+```json
 {
   "body": [
     "operable:permissions"
@@ -141,11 +141,11 @@ The latter behavior is the default, and is referred to as `bound`. An example of
 By contrast, a command with an `all` calling convention will be able to access all the fields of each result map. The `operable:filter` command is a prime example.
 
 For instance, as we saw above, the `rules --list` command returns a list of maps with the keys `id`, `rule`, and `command`. Say we want to exclude the `command` key, since we know that all the rules will be from the same command anyway. For this we can use the `filter` command
-```
+```sh
 rules --list --for-command="operable:permissions" | filter --return="id,rule" --matches=".*" | raw
 ```
 
-```
+```json
 [
   {
     "rule": "when command is operable:permissions with option[user] == /.*/ must have operable:manage_users",
@@ -173,11 +173,11 @@ Recall that the `calling_convention` of a command can either be `all` or `bound`
 
 To illustrate, we'll use the `operable:seed` command, which can be used to create arbitrary result maps to feed into a pipeline. Simply pass `seed` a valid JSON string, and the resulting data structure will be passed on to downstream commands.
 
-```
+```sh
 seed '{"thing":"stuff"}'
 ```
 
-```
+```json
 {
   "thing": "stuff"
 }
@@ -185,10 +185,10 @@ seed '{"thing":"stuff"}'
 
 Using this simple seed data, we can start to experiment with variable binding. Let's use `echo` to return the value of the `thing` key:
 
-```
+```sh
 seed '{"thing":"stuff"}' | echo $thing
 ```
-```
+```sh
 stuff
 ```
 
@@ -196,10 +196,10 @@ Cog has taken the _value_ found at the `thing` key in the result map and binds i
 
 Cog can bind variables in several positions. We have already seen binding arguments. We can also bind option values:
 
-```
+```sh
 seed '{"command":"operable:permissions"}' | rules --list --for-command=$command | raw
 ```
-```
+```json
 [
   {
     "rule": "when command is operable:permissions with option[user] == /.*/ must have operable:manage_users",
@@ -220,10 +220,10 @@ seed '{"command":"operable:permissions"}' | rules --list --for-command=$command 
 ```
 
 Option names themselves can also be bound:
-```
+```sh
 seed '{"flag":"words"}' | wc --$flag "hello world"
 ```
-```
+```json
 {
   "words": 2
 }
@@ -231,16 +231,16 @@ seed '{"flag":"words"}' | wc --$flag "hello world"
 
 Note that commands only have access to the results emitted by the command immediately preceeding them in the pipeline. This command succeeds:
 
-```
+```sh
 seed '{"flag":"words"}' | wc --$flag "hello world" | echo $words
 ```
-```
+```sh
 2
 ```
 
 But this command fails because `wc` does not produce a result map with a `flag` key:
 
-```
+```sh
 seed '{"flag":"words"}' | wc --$flag "hello world" | echo $flag
 ```
 ```
@@ -249,10 +249,10 @@ I can't find the variable '$flag'.
 
 You can bind multiple values in an invocation, too:
 
-```
+```sh
 seed '{"flag":"words","input":"hello world"}' | wc --$flag $input
 ```
-```
+```json
 {
   "words": 2
 }
@@ -262,7 +262,7 @@ seed '{"flag":"words","input":"hello world"}' | wc --$flag $input
 
 Related to piping output from one command into another is the concept of redirection. On the command line, this can be used to do things like capturing output to a file, e.g., `echo "hello world" > hello.txt`. In the chat domain, we can use redirection to send output to one (or more!) separate chat rooms or users. This can be great for ensuring that everyone that needs to know what's going on is clued in:
 
-```
+```sh
 !tweet "Currently experiencing slow API response times; investigating" > #support
 ```
 
