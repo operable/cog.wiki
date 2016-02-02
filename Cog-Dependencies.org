@@ -17,7 +17,7 @@
 |exjsx|||
 |exml|||
 |fs|||
-|fumanchu|||
+|fumanchu|[[https://github.com/operable/fumanchu][github]]|Apache 2|
 |gen_logger|||
 |getopt|||
 |goldrush|||
