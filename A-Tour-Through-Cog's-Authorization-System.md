@@ -40,6 +40,8 @@ Here we can see a rule that applies to a very specific invocation of a command. 
 
 As you can imagine, the ability to define rules like this offers a lot of power. We'll talk more in depth about rules later; the remainder of this document will delve into the specifics of the authorization system itself, explaining the its components and how they all work together.
 
+Rules can be viewed, created, and deleted using the `operable:rules` command.
+
 # Permissions
 
 As shown in the example rules above, a Cog **permission** can be thought of as a kind of token; if you possess it, you are allowed to carry out certain actions. Permissions may be granted to and revoked from **users** and **groups**, and can themselves be grouped together to form **roles** (more on all these later).
@@ -49,6 +51,8 @@ You will notice that permissions have a structure: `operable:manage_commands`, `
 There are two ways that permissions can be created. The first is through bundle installation. All command bundles have the option to define  permissions and authorization rules to help bootstrap the bundle in a Cog system. The operator is not under any obligation to use these rules or permissions, and is free to define their own, but they are always installed with the bundle.
 
 The second way that permissions can be created is directly by the Cog operator. This is where the special `site` namespace comes into play. `site` is unique; it is the only permission namespace that is _not_ associated with a corresponding command bundle. All permissions created by operators are part of the `site` namespace. It is the mechanism by which the permission scheme may be customized to the needs of the operator's unique environment and use cases.
+
+Permissions can be granted and revoked using the `operable:permissions` command.
 
 ## Users
 
@@ -94,6 +98,8 @@ On the other hand, if the `developers` group were granted the permission `code:m
 
 Grouping users and assigning permissions in terms of those groups instead of individuals makes administration of a Cog installation much more flexible and easier to reason about.
 
+Groups can be manipulated using the `operable:group` command.
+
 ## Roles
 
 Groups help to simplify permission management, but we can do better. The second organizational component of the authorization system is the **role**. Just as **groups** allow you to (ahem) group **users** together, **roles** allow you to group **permissions** together. However, _unlike_ groups, roles are _not_ recursive; they can only contain permissions, never other roles.
@@ -111,3 +117,5 @@ Roles are like permissions, in that they can be granted to users and to groups. 
 Changes to the composition of a role take effect immediately. If `alice` has the role `admin` and the permission `site:deploy` is added to that role, `alice` immediately inherits the permission. Likewise, as soon as `site:deploy` is removed from the `admin` role, `alice` loses that permission (unless she also has it via some other route).
 
 Unlike permissions, roles are _not_ namespaced; they are global to a Cog installation. However, we do not have the same concerns as with permissions, because bundles cannot define roles. Rules are also all written exclusively in terms of primitive permissions; in fact, the rule language does not even know that roles exist! Roles are purely an organizational tool for the Cog operator.
+
+Roles can be manipulated using the `operable:role` command.
