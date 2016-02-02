@@ -4,6 +4,10 @@ A Cog chat system is composed of several interacting parts. Here, we discuss the
 
 [Cog](https://github.com/operable/cog) is the brains of the bot. It processes chat requests and routes command invocations to Relay instances. It also manages the logic of command pipelines. Finally, it processes the final results of commands using chat system-specific templates, and sends them back to the chat system.
 
+# PostgreSQL
+
+Cog stores persistent data in [PostgreSQL](http://postgresql.org). This includes information on all users, all bundles and commands, and authorization information, including rules, permissions, roles, and groups.
+
 # MQTT
 Cog is built around a message bus architecture, specifically [MQTT](http://mqtt.org/).
 
