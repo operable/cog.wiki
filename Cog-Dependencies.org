@@ -1,7 +1,7 @@
 |Name|Homepage|License|
 |----+--------+-------|
-|adz|||
-|carrier|||
+|adz|https://github.com/operable/adz|Apache 2|
+|carrier|https://github.com/operable/carrier|Apache 2|
 |comeonin|||
 |cowboy|||
 |cowlib|||
@@ -40,7 +40,7 @@
 |phoenix_ecto|||
 |phoenix_html|||
 |phoenix_live_reload|||
-|piper|||
+|piper|https://github.com/operable/piper|Apache 2|
 |plug|||
 |poison|||
 |poolboy|||
@@ -49,7 +49,7 @@
 |probe|||
 |ranch|||
 |slack|||
-|spanner|||
+|spanner|https://github.com/operable/spanner|Apache 2|
 |ssl_verify_hostname|||
 |tentacat|||
 |uuid|||
