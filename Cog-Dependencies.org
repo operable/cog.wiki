@@ -2,7 +2,7 @@
 |----+--------+-------|
 |adz|[[https://github.com/operable/adz][Repo]]|Apache 2|
 |carrier|[[https://github.com/operable/carrier][Repo]]|Apache 2|
-|comeonin|||
+|comeonin|[[https://github.com/elixircnx/comeonin][Repo]]| BSD, [[https://github.com/elixircnx/comeonin/blob/358e9287d8ba51dbcb7a1f7cc7f784e1058bb427/LICENSE][Other]]|
 |cowboy|||
 |cowlib|||
 |decimal|||
