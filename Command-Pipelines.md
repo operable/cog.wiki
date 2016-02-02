@@ -5,7 +5,7 @@ What if you could do the same thing with your chat ops tools? With Cog, you can.
 # Pipelines
 
 ```
-!ec2:list | filter --field="zone" --matches "us-east-1a" | ec2:terminate $instance-id
+!ec2:list | filter --field="zone" --matches="us-east-1a" | ec2:terminate $instance-id
 ```
 
 Pipelines allow you to pass the output of one command into a subsequent invocation, allowing you to achieve things like the above invocation. In English: "List all my EC2 nodes, keep only those in the `us-east-1a` availability zone, and terminate just those instances". It's much easier to compose simple commands in this way, versus writing one command that incorporates listing, filtering, and termination into one operation.
@@ -35,7 +35,7 @@ Some examples will be illustrative. In each case, we'll pipe the output through 
 To show all the rules currently in effect for the `operable:permissions` command, I can execute the following command:
 
 ```
-rules --list --for-command operable:permissions | raw
+rules --list --for-command=operable:permissions | raw
 ```
 
 The response is actually a list of maps, one for each rule. Here, we can see there are three:
@@ -62,7 +62,7 @@ The response is actually a list of maps, one for each rule. Here, we can see the
 The `echo` command happens to have a `multiple` execution setting. If we were to add it to our pipeline, we would expect it to be executed 3 times (once for each input).
 
 ```
-rules --list --for-command operable:permissions | echo $rule | raw
+rules --list --for-command=operable:permissions | echo $rule | raw
 ```
 
 This is exactly what we get:
@@ -92,7 +92,7 @@ On the other hand, a command like `operable:unique` has a `once` execution setti
 
 First, let's just echo the command a rule applies to:
 ```
-rules --list --for-command operable:permissions | echo $command | raw
+rules --list --for-command=operable:permissions | echo $command | raw
 ```
 
 Since all rules are from the same command, we simply get the command name repeated for as many times as there are rules:
@@ -119,7 +119,7 @@ Since all rules are from the same command, we simply get the command name repeat
 Now, we add `operable:unique` to the pipeline.
 
 ```
-rules --list --for-command operable:permissions | echo $command | unique | raw
+rules --list --for-command=operable:permissions | echo $command | unique | raw
 ```
 
 ```
