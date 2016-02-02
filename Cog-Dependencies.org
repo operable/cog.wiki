@@ -7,12 +7,12 @@
 |cowlib|[[https://github.com/ninenines/cowlib][Repo]]|[[https://github.com/ninenines/cowlib/blob/d0cd6dcb338425a24f85f37ab1ba6d9aeaca89bb/LICENSE][Attribution Only]]|
 |decimal|[[https://github.com/ericmj/decimal][Repo]]|[[https://github.com/ericmj/decimal/blob/17e032cac277d6d2187f037d4459faa1ed1c7169/README.md][Apache 2]]|
 |earmark|[[https://github.com/pragdave/earmark][Repo]]|[[https://github.com/pragdave/earmark/blob/b94d98f836e60c4a79c34e2174a1af5122742c6d/LICENSE][Apache 2]]|
-|ecto|||
-|emqttc|||
-|emqttd|||
-|enacl|||
-|erlcloud|||
-|esockd|||
+|ecto|[[https://github.com/elixir-lang/ecto][Repo]]|[[https://github.com/elixir-lang/ecto/blob/f7ddab08d4617b41d53d4ed907b183603340634a/LICENSE][Apache 2]]|
+|emqttc|[[https://github.com/emqtt/emqttc][Repo]]|[[https://github.com/emqtt/emqttc/blob/394854c9f89bd9ed1b2bd9fef5a8b9a966cd5327/LICENSE][MIT]]|
+|emqttd|[[https://github.com/emqtt/emqttd][Repo]]|[[https://github.com/emqtt/emqttd/blob/be8457821c443f342e06fa3e1960e7865262ec4d/LICENSE][MIT]]|
+|enacl|[[https://github.com/jlouis/enacl][Repo]]|[[https://github.com/jlouis/enacl/blob/03f93c4f7d0cb56b5a86b445cb004a3a8de2278b/LICENSE][MIT]]|
+|erlcloud|[[https://github.com/erlcloud/erlcloud][Repo]]|[[https://github.com/erlcloud/erlcloud/blob/e22cce1371a21106bc9b791bef7e8ff0d391c234/COPYRIGHT][Attribution Only]]|
+|esockd|[[https://github.com/emqtt/esockd][Repo]]|[[https://github.com/emqtt/esockd/blob/e6c27801bb5331d064081ef6d6af291a2878038c/README.md][MIT]]|
 |ex_doc|||
 |exjsx|||
 |exml|||
