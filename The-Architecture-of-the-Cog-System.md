@@ -9,7 +9,7 @@ A Cog chat system is composed of several interacting parts. Here, we discuss the
 Cog stores persistent data in [PostgreSQL](http://postgresql.org). This includes information on all users, all bundles and commands, and authorization information, including rules, permissions, roles, and groups.
 
 # MQTT
-Cog is built around a message bus architecture, specifically [MQTT](http://mqtt.org/).
+Cog is built around a message bus architecture, specifically [MQTT](http://mqtt.org/). This allows it to process multiple requests concurrently, coordinating the processing among several relatively simple and decoupled processes. It also permits transparent distribution of work to other nodes; all command processing is dispatched to workers via the message bus, allowing processing to occur within the bot itself or on any number of associated Relay processes (see below), which may run on completely separate machines.
 
 # Relay
 
