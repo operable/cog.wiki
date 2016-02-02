@@ -1,5 +1,7 @@
 A Cog chat system is composed of several interacting parts. Here, we discuss them and how they relate.
 
+[[images/architecture.png]]
+
 # Cog
 
 [Cog](https://github.com/operable/cog) is the brains of the bot. It processes chat requests and routes command invocations to Relay instances. It also manages the logic of command pipelines. Finally, it processes the final results of commands using chat system-specific templates, and sends them back to the chat system.
