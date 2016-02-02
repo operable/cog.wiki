@@ -1,4 +1,3 @@
-
 Piping the output of one command into another is a staple of the Unix command-line experience. It enables the "Unix Philosophy" of having simple tools that do one thing and do it well, allowing users to construct processing pipelines to do complex tasks using simple building blocks.
 
 What if you could do the same thing with your chat ops tools? With Cog, you can.
@@ -8,7 +7,166 @@ What if you could do the same thing with your chat ops tools? With Cog, you can.
 ```
 !ec2:list | filter --field="zone" --matches "us-east-1a" | ec2:terminate $instance-id
 ```
-TODO: More about this.
+
+Pipelines allow you to pass the output of one command into a subsequent invocation, allowing you to achieve things like the above invocation. In English: "List all my EC2 nodes, keep only those in the `us-east-1a` availability zone, and terminate just those instances". It's much easier to compose simple commands in this way, versus writing one command that incorporates listing, filtering, and termination into one operation.
+
+## Command Execution Parameters
+Each command in Cog has a number of parameters that affect how it behaves in a pipeline. These are `enforcing`, `execution`, and `calling_convention`, which we detail below.
+
+### `enforcing`
+The first, and simplest, execution parameter is `enforcing`. Simply put, this Boolean flag determines whether or not permissions should be checked at all for invocations of this command.
+
+By default, all commands enforce permission checks (`enforcing = true`). This means that an authorization rule must match an invocation and the invoking user must have the specified permission(s) before the command will be executed. In most cases, this is what you want; for instance, terminating machines in EC2 would definitely be an operation you'd want to have permission checks set up for!
+
+There is a class of commands for which this not desirable, however: commands which are simple transformation-style operations which don't call any outside services or have broader side effects in the "real world". Such commands do not need to enforce permissions (i.e., `enforcing = false`). The `operable:echo` command is an example of this, as is the `operable:filter` command, shown below. Needing to assign users permissions to echo or filter data is overkill, as is having to manage authorization rules for the same.
+
+This parameter is set by the command author, and is part of how the command is configured at installation time.
+
+### `execution`
+
+Commands may return a single result, or may return multiple results. In each case, an individual result is a map of key-value pairs; multiple results are simply a list of such maps. When commands are receiving input from a pipeline, the value of their `execution` parameter determines how they process this input.
+
+A command with a `multiple` execution behavior will operate on each input map individually and independently of any others (that is, the command is run _multiple times_). On the other hand, a command with a `once` behavior will receive the list of _all_ results and operate on them in bulk (that is, the command will run only _once_). The default behavior is `multiple`.
+
+A useful analogy to consider is that of SQL resultsets. If you need to operate on each row of a resultset in isolation, you might use a cursor to deal with each row one-at-a-time. This is analogous to the `multiple` scenario. Alternatively, if you need to perform some set-oriented operation on the resultset (perhaps `COUNT`, or `AVG`, which require access to multiple rows at once), you would instead use appropriate queries to operate on the entire set _as a set_. This would roughly correspond to the `once` calling convention.
+
+Some examples will be illustrative. In each case, we'll pipe the output through the `operable:raw` command, which exposes the raw structure of these response maps. (Incidentally, the `operable:raw` command is a non-enforcing command, with a `multiple` execution semantic, and an `all` calling convention (discussed below). As you read, see if you can understand why it _must_ be this way.)
+
+To show all the rules currently in effect for the `operable:permissions` command, I can execute the following command:
+
+```
+rules --list --for-command operable:permissions | raw
+```
+
+The response is actually a list of maps, one for each rule. Here, we can see there are three:
+```
+[
+  {
+    "rule": "when command is operable:permissions with option[user] == /.*/ must have operable:manage_users",
+    "id": "f96ec769-dc85-4c95-a7f0-d87c330510bf",
+    "command": "operable:permissions"
+  },
+  {
+    "rule": "when command is operable:permissions with option[role] == /.*/ must have operable:manage_roles",
+    "id": "32938757-6e75-48d4-ad6f-6a4012ff0b15",
+    "command": "operable:permissions"
+  },
+  {
+    "rule": "when command is operable:permissions with option[group] == /.*/ must have operable:manage_groups",
+    "id": "9c75a1e5-8591-4577-97a9-3bfeeaf4317c",
+    "command": "operable:permissions"
+  }
+]
+```
+
+The `echo` command happens to have a `multiple` execution setting. If we were to add it to our pipeline, we would expect it to be executed 3 times (once for each input).
+
+```
+rules --list --for-command operable:permissions | echo $rule | raw
+```
+
+This is exactly what we get:
+```
+[
+  {
+    "body": [
+      "when command is operable:permissions with option[user] == /.*/ must have operable:manage_users"
+    ]
+  },
+  {
+    "body": [
+      "when command is operable:permissions with option[role] == /.*/ must have operable:manage_roles"
+    ]
+  },
+  {
+    "body": [
+      "when command is operable:permissions with option[group] == /.*/ must have operable:manage_groups"
+    ]
+  }
+]
+```
+
+(Note that the output of an `echo` invocation is a map, even though we are echoing a simple string: the rule text. The pipeline execution logic ensures that such data is wrapped in a map to ensure a consistent interface for all commands.)
+
+On the other hand, a command like `operable:unique` has a `once` execution setting. As such, we would expect it to be run a single time using all previous results as a single input set.
+
+First, let's just echo the command a rule applies to:
+```
+rules --list --for-command operable:permissions | echo $command | raw
+```
+
+Since all rules are from the same command, we simply get the command name repeated for as many times as there are rules:
+```
+[
+  {
+    "body": [
+      "operable:permissions"
+    ]
+  },
+  {
+    "body": [
+      "operable:permissions"
+    ]
+  },
+  {
+    "body": [
+      "operable:permissions"
+    ]
+  }
+]
+```
+
+Now, we add `operable:unique` to the pipeline.
+
+```
+rules --list --for-command operable:permissions | echo $command | unique | raw
+```
+
+```
+{
+  "body": [
+    "operable:permissions"
+  ]
+}
+```
+
+As expected, our collection of three results is reduced down to a single result; `operable:unique` runs a single time on the entire result set. It must be this way, because executing `unique` multiple times on each individual item in the resultset would essentially be a no-op, as each one-element collection will always have one unique element, by definition.
+
+### `calling_convention`
+
+The `calling_convention` parameter governs the visibility of data for the command; that is, whether or not it has access to all the fields of a result map, or whether it is restricted to only the subset of data that is explicitly exposed to the command via options and arguments.
+
+The latter behavior is the default, and is referred to as `bound`. An example of a command with a `bound` calling convention would be `operable:echo`; it only has access to whatever is passed as its argument. We saw this above when we selectively echoed the rule text returned from the `operable:rules` command.
+
+By contrast, a command with an `all` calling convention will be able to access all the fields of each result map. The `operable:filter` command is a prime example.
+
+For instance, as we saw above, the `rules --list` command returns a list of maps with the keys `id`, `rule`, and `command`. Say we want to exclude the `command` key, since we know that all the rules will be from the same command anyway. For this we can use the `filter` command
+```
+rules --list --for-command="operable:permissions" | filter --return="id,rule" --matches=".*" | raw
+```
+
+```
+[
+  {
+    "rule": "when command is operable:permissions with option[user] == /.*/ must have operable:manage_users",
+    "id": "f96ec769-dc85-4c95-a7f0-d87c330510bf"
+  },
+  {
+    "rule": "when command is operable:permissions with option[role] == /.*/ must have operable:manage_roles",
+    "id": "32938757-6e75-48d4-ad6f-6a4012ff0b15"
+  },
+  {
+    "rule": "when command is operable:permissions with option[group] == /.*/ must have operable:manage_groups",
+    "id": "9c75a1e5-8591-4577-97a9-3bfeeaf4317c"
+  }
+]
+```
+
+The `filter` command requires access to all the keys of the input maps in order to carry out its operation.
+
+It should be noted that `all` commands should be used sparingly, as it can create difficult-to-debug errors if misused. It could make it difficult to meaningfully lock down permissions, so there is an additional restriction that commands with the `all` calling convention must also _not_ be `enforcing` commands.
+
+Continuing with the SQL analogy set up in the discussion of the `execution` parameter above, the difference between the `bound` and `all` calling conventions would be similar to the difference between performing a projection of a relation (e.g., `SELECT first_name, last_name FROM users`) and returning all columns of the relation (e.g., `SELECT * FROM users`).
 
 # Redirection
 
