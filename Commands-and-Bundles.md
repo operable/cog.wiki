@@ -59,6 +59,34 @@ Recall that permissions are namespaced to the bundle they originate from, so ins
 
 The `operable` bundle is a unique bundle, in that it is effectively built into the bot (in code, you will see it referred to as the "embedded bundle"). All Cog instances will have this bundle installed automatically, and this is how the core permissions and authorization rules of the system come to be installed.
 
+# Invoking Commands
+
+To invoke a command, like `operable:help`, you have a few options.
+
+First, you can address the bot directly by name in a channel in which the bot is listening. Here, my bot is named [Marvin](https://en.wikipedia.org/wiki/Marvin_(character)):
+
+```
+@marvin operable:help
+```
+
+Alternatively, you can configure the bot to use a "command prefix", which defaults to `!`.
+
+```
+!operable:help
+```
+
+Finally, you can interact with the bot in 1-on-1 chat, in which case you may simply type commands directly; everything you type to the bot is considered a command.
+
+```
+operable:help
+```
+
+## Shortcuts
+
+Fully qualifying all command names with their bundle can get tedious for frequently-used commands, as well as for long pipeline sequences. Fortunately, Cog uses a simple rule to alleviate much of this frustration. If a command name _by itself_ happens to be unique within a Cog installation (that is, no other bundles have a command with the same name), you may type the bare command. Thus our repeated invocations of `operable:help` could also have been written simply as `help`, since the `operable` bundle is the only bundle currently installed that has a `help` command.
+
+If on the other hand, your installation were to have two or more bundles that had a `help` command, you would need to specify exactly which `help` command you wanted to invoke; `operable:help`, `foo:help`, `bar:help`, etc. If there is any ambiguity about which command you are trying to invoke, Cog will not execute _any_ commands, and will instead warn you.
+
 # Implementation Details
 
 Bundles may take one of two forms. The first, which we'll call a "standard" bundle, is simply a standard `zip` file with the extension `.cog` which has a few metadata files that describe the bundle's contents. This is the form you'll use if you have custom code to implement your chat commands; that custom code will be packaged up and distributed in the bundle.
