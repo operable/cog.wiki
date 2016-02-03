@@ -20,14 +20,16 @@ my_command_config_root_dir
 When setting permissions on the directory and files, please be sure the permissions are set such that the configurations files are readable by the user executing Cog's Relay servers.
 
 ## Contents
-The contents of the `config.json` file should contain all key-value pairs of any necessary information required for command execution. Any configuration items that start with the prefix `COG_` will be filtered out and not used. `COG_` is a protected namespace.
+The contents of the `config.json` file should contain all key-value pairs of any necessary information required for command execution. Any configuration items that start with the prefix `COG_` will be filtered out and not used. `COG_` is a protected namespace. All configuration items placed in the configuration file will be injected into and made available in **every** command of the bundle. 
 
 If you have a `config.json` file that is empty, no problem, no configuration will be injected just as if it didn't exist in the first place.
 
-Example contents of the `config.json` file:
+The information stored in the command configuration files are accessed by the bundled commands using environment variables. The command pulls from the file directly and uses that information in the execution of the command. All data set in the command execution configuration files takes precedence over other environment variables. For example, if the AWS keys listed in the example below were also environment variables, the keys used in the `config.json` file would take precedence over the set environment variables.
+
+Example contents of a `config.json` file:
 ```
 {"AWS_ACCESS_KEY_ID": "ABCDEFGHIJKLMNOPQRST",
  "AWS_SECRET_ACCESS_KEY": "U/nV0+l/Some0Obvious1Fake2Key3For4AWS5"}
 ```
 
-Need to update the `config.json` file between command executions? No problem. Just update the file and execute your command. The command pulls from the file directly and uses that information in the execution of the command. The information set in the command execution configuration files takes precedence over other environment variables.
+Need to update the `config.json` file between command executions? No problem. Just update the file and execute your command again. There is no need for a restart of any service or process.
