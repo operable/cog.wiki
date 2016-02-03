@@ -1,6 +1,6 @@
 # Command Configuration Injection
 
-Some commands need specific tokens or settings for execution, such as AWS or Github. These variables need to be set before accessing your accounts. This is where command configuration injection comes into play. If you have a bundle or command that needs a key set before use, there are a couple of steps that you need to take and Cog will access that information for each execution of the command.
+Some commands need specific tokens, secrets or basic configuration settings for execution. There are variables that need to be set before accessing your accounts at, for example, AWS or Github. This is where command configuration injection comes into play. If you have a bundle or command that needs a key set before use, there are a couple of steps that you need to take and Cog will access that information for each execution of the command.
 
 ## Environment Variable `$COG_COMMAND_CONFIG_ROOT`
 First, you will need to set the `$COG_COMMAND_CONFIG_ROOT` environment variable on the Relay server. (Remember, environment variables in the `COG_` namespace are reserved for Cog's use.) This variable should be set to any location on your Relay server where you can keep your command configuration files. Relay uses this variable to determine where to look in order to find potential command execution configurations. Keep in mind that these configuration files will possibly contain passwords and other potentially sensitive information. 
