@@ -9,7 +9,7 @@
 * [[Command Pipelines]]
 * [[Commands and Bundles]]
 * [[A Tour Through Cog's Authorization System]]
-* [[How do I setup command specific tokens?]]
+* [[How do I setup command execution specific configurations?]]
 
 **Contributing**
 
