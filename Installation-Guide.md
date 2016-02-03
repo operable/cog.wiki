@@ -53,8 +53,9 @@ erlang with the `--with-dirty-schedulers` flag.
 
 1. [Create a new bot user](https://my.slack.com/services/new/bot)
 
-   !(Screenshot #1)[]
-   !(Screenshot #2)[]
+   ![screen shot 2016-02-02 at 5 05 27 pm](https://cloud.githubusercontent.com/assets/228734/12770672/62872e14-c9f0-11e5-93d6-c62e5b3209ad.png)
+
+   ![screen shot 2016-02-02 at 5 07 50 pm](https://cloud.githubusercontent.com/assets/228734/12770675/6c25357e-c9f0-11e5-8f2f-94f8f4363af8.png)
 
    Grab that api token above (starting with "xoxb") for the next step.
 
