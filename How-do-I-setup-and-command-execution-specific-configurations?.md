@@ -1,11 +1,14 @@
 # Command Configuration Injection
 
-Some commands need specific tokens or settings for execution, such as AWS or Github. These tokens need to be set before accessing your accounts. This is where command configuration injection comes into play. If you have a bundle or command that needs a key set before use, there are a couple of steps that you need to take and Cog will access that information for each execution of the command.
+Some commands need specific tokens or settings for execution, such as AWS or Github. These variables need to be set before accessing your accounts. This is where command configuration injection comes into play. If you have a bundle or command that needs a key set before use, there are a couple of steps that you need to take and Cog will access that information for each execution of the command.
 
-First, you will need to set the `$COG_COMMAND_CONFIG_ROOT` environment variable. (Remember, environment variables in the `COG_` namespace are reserved for Cog's use.) This variable should be set to any location on your Relay server where you can keep your command configuration files. Keep in mind that these files will possibly contain passwords and other potentially sensitive information. In this directory, you can setup directories that are the equivalent name as bundles. 
+## Environment Variable `$COG_COMMAND_CONFIG_ROOT`
+First, you will need to set the `$COG_COMMAND_CONFIG_ROOT` environment variable on the Relay server. (Remember, environment variables in the `COG_` namespace are reserved for Cog's use.) This variable should be set to any location on your Relay server where you can keep your command configuration files. Relay uses this variable to determine where to look in order to find potential command execution configurations. Keep in mind that these configuration files will possibly contain passwords and other potentially sensitive information. 
 
-For example, for the `github` bundle, you will have a `github` directory under the $COG_COMMAND_CONFIG_ROOT directory. In this directory, place a config.json file containing all key-value pairs of the necessary information needed for execution. The config.json file is only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit it. If the file is empty, again, no problem, no configuration will be injected just as if it didn't exist in the first place.
+## Directory Structure
+The directory structure for `$COG_COMMAND_CONFIG_ROOT`, should be setup such that you can add directory names that are the equivalent to the names of any bundles that you have installed that require a command configuration file. In this directory, place a `config.json` file containing all key-value pairs of the necessary information needed for execution. The directory and `config.json` file is only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit the entire structure - environment variable setting included. 
 
+For example, for a hypothetical `github` bundle, you will have a `github` directory under the `$COG_COMMAND_CONFIG_ROOT` directory. Remember, there's no need for the bundle directory or file if there is no need for any command execution configuration. Notice how there is no `operable` directory listed in this example.
 ```
 my_command_config_root_dir
   ├── github
@@ -16,10 +19,15 @@ my_command_config_root_dir
 
 When setting permissions on the directory and files, please be sure the permissions are set such that the configurations files are readable by the user executing Cog's Relay servers.
 
-Example contents of the config.json file:
+## Contents
+The contents of the `config.json` file should contain all key-value pairs of any necessary information required for command execution. Any configuration items that start with the prefix `COG_` will be filtered out and not used. `COG_` is a protected namespace.
+
+If you have a `config.json` file that is empty, no problem, no configuration will be injected just as if it didn't exist in the first place.
+
+Example contents of the `config.json` file:
 ```
 {"AWS_ACCESS_KEY_ID": "ABCDEFGHIJKLMNOPQRST",
- "AWS_SECRET_ACCESS_KEY": "U/nV0+l/WaXbYcZd0e1f2g3h4i5j6k7l8m9n0pqr"}
+ "AWS_SECRET_ACCESS_KEY": "U/nV0+l/Some0Obvious1Fake2Key3For4AWS5"}
 ```
 
-Need to update the config.json file between command executions? No problem. Just update the file and execute your command. The command pulls from the file directly and uses that information in the execution of the command. The information set in the command execution configuration files takes precedence over other environment variables.
+Need to update the `config.json` file between command executions? No problem. Just update the file and execute your command. The command pulls from the file directly and uses that information in the execution of the command. The information set in the command execution configuration files takes precedence over other environment variables.
