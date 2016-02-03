@@ -17,3 +17,91 @@ Cog installation consists of three main components:
   * libsodium 1.0.8
 * Postgres 9.4 or later. While earlier versions of Postgres may work, all of our development and testing is currently against 9.4 and 9.5.
 
+## Getting up and running
+
+We have a few recommended ways to get up and running with your own Cog instance.
+
+### Installing with Docker
+
+TODO
+
+### Installing as an AMI
+
+TODO
+
+### Installing everything manually
+
+#### Double check that you have all the System Requirements above.
+
+1. Pull down the cog repo:
+
+   ```
+   git clone git@github.com:operable/cog.git
+   cd cog
+   ```
+
+2. Download the deps and get the database setup:
+
+   ```
+   make setup
+   ```
+
+If you're seeing an error about dirty schedulers, you'll have to recompile
+erlang with the `--with-dirty-schedulers` flag.
+
+#### Connect the bot to your chat room
+
+1. [Create a new bot user](https://my.slack.com/services/new/bot)
+
+   !(Screenshot #1)[]
+   !(Screenshot #2)[]
+
+   Grab that api token above (starting with "xoxb") for the next step.
+
+2. Run the bot with the new token you just created:
+
+   ```
+   SLACK_API_TOKEN=xoxb-20157515591-OP7YOHgoc3D7PXH8yNHLB2p8 make
+   ```
+
+   The bot should should up as a member but they wont be present in any rooms
+   until you invite them by mentioning them in a chat message or adding them to
+   the room from their bot page on Slack.
+
+#### Tell the bot to listen to you
+
+Cog only allows users it knows about to perform commands. Let's tell the bot
+who you are and run a command. 
+
+1. Pull down and build `cogctl`.
+
+   ```
+   git clone git@github.com:operable/cogctl.git
+   cd cogctl
+   mix deps.get
+   mix escript
+   ```
+
+2. Create all the base permissions and an admin user:
+
+   ```
+   ./cogctl bootstrap
+   ```
+
+3. Create a user and a chat handle for yourself:
+
+   ```
+   ./cogctl users create \
+     --first-name "Patrick" \
+     --last-name "Van Stee" \
+     --email "patrick@operable.io" \
+     --username "vanstee" \
+     --password "ilikecats"
+   ```
+
+   ```
+   ./cogctl chat-handles create \
+     --user "vanstee" \
+     --chat-provider "Slack" \
+     --handle "vanslack"
+   ```
