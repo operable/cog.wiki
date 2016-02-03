@@ -20,7 +20,7 @@ my_command_config_root_dir
 When setting permissions on the directory and files, please be sure the permissions are set such that the configuration files are readable by the user executing Cog's Relay servers.
 
 ## Contents
-The contents of the `config.json` file should contain all key-value pairs of any necessary information required for command execution. Any configuration items that start with the prefix `COG_` will be filtered out and not used. `COG_` is a protected namespace. All configuration items placed in the configuration file will be injected into and made available in **every** command of the bundle. This means that if there is a command configuration file for a bundle, every command, whether or not the data is needed for the command, will have access to that data.
+The contents of the `config.json` file should contain all key-value pairs of any necessary information required for command execution. Any configuration items that start with the prefix `COG_` will be filtered out and not used. `COG_` is a protected namespace. All configuration items placed in the configuration file will be injected into and made available in **every** command of the bundle. This means that if there is a command configuration file for a bundle, every command in that bundle, whether or not the data is needed for the command, will have access to that data.
 
 If you have a `config.json` file that is empty, no problem, no configuration will be injected just as if it didn't exist in the first place.
 
