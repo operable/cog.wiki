@@ -8,6 +8,7 @@
 * [[The Architecture of the Cog System]]
 * [[Command Pipelines]]
 * [[Commands and Bundles]]
+* [[Managing Bundles]]
 * [[A Tour Through Cog's Authorization System]]
 * [[How do I setup command execution specific configurations?]]
 
