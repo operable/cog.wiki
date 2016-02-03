@@ -2,31 +2,37 @@ Now that you know what a Cog bundle is, how do you build one? There are two diff
 
 ## What is a Cog acceptable environment variable?
 
-I'm glad that you asked. Environment variables using the prefix `COG_` are reserved for Cog's use. The following is a list of protected environment variables that Cog uses when executing commands. Cog sets any arguments passed to commands as environment variables. For example, the following variables will be set as the result of a command with 3 arguments as input `mycommand foo bar baz`.
+I'm glad that you asked. Environment variables using the prefix `COG_` are reserved for Cog's use. 
+The `COG_` protected environment variables are used when executing commands. For arguments, Cog sets any arguments passed to commands as environment variables starting with `COG_ARGV_`. For example, the following variables will be set as the result of a command with 3 arguments as input `mycommand foo bar baz`.
+```
   * COG_ARGC=3
   * COG_ARGV_0="foo"
   * COG_ARGV_1="bar"
   * COG_ARGV_2="baz"
+```
 
-Options work in a similar manner. Note with options, you must set the options in the config.json file accordingly. (We'll get to that in a moment.) So if you have the following command, these will be the options set in the Cog environment variable: `mycommand --verbose --force --id=123`.
+Options work in a similar manner.  For options Cog sets any options passed to commands as environment variables starting with `COG_OPT_`. Note with options, you must set the options in the `config.json` file accordingly and the environment variable will use the option name when defining the environment variable. (We'll get to that in a moment.) So if you have the following command, these will be the options set in the Cog environment variable: `mycommand --verbose --force --id=123`.
+```
   * COG_OPTS="verbose,force,id"
   * COG_OPT_VERBOSE="true"
   * COG_OPT_FORCE="true"
   * COG_OPT_ID="123"
+```
 
 There are other Cog specific variables that are available for use within any commands. The following can be accessed from the Cog environment.
-  * HOME: A string containing the home location on the system executing the commands. Example, "/home/relay".
-  * USER: A string containing the user name logged in for executing Cog. Example, "sysadmin".
-  * LANG: A string containing the default language being used on the system. Example, "en_US.UTF-8"
-  * COG_BUNDLE: A string containing the bundle name of the command being executed. Example: "operable".
-  * COG_COMMAND: A string containing the command name being executed. Example: "mycommand".
-  * COG_CHAT_HANDLE: A string containing the chat handle of the user attempting to execute the command. Example: "imbriaco".
-  * COG_PIPELINE_ID: A string containing the UUID of the pipeline that the command communication is transporting over. Example: "374643c4-3f48-4e60-8c4f-671e3a11c06b".
+  * `HOME`: A string containing the home location on the system executing the commands. Example, "/home/relay".
+  * `USER`: A string containing the user name logged in for executing Cog. Example, "sysadmin".
+  * `LANG`: A string containing the default language being used on the system. Example, "en_US.UTF-8"
+  * `COG_BUNDLE`: A string containing the bundle name of the command being executed. Example: "operable".
+  * `COG_COMMAND`: A string containing the command name being executed. Example: "mycommand".
+  * `COG_CHAT_HANDLE`: A string containing the chat handle of the user attempting to execute the command. Example: "imbriaco".
+  * `COG_PIPELINE_ID`: A string containing the UUID of the pipeline that the command communication is transporting over. Example: "374643c4-3f48-4e60-8c4f-671e3a11c06b".
 
 ## Simple Bundles
+
 These are the simplest type of command bundles consisting only of a JSON file. The JSON file has variables that refer to commands that can be executed via an executable that is able to access Cog acceptable environment variables. The executables are not apart of the managed simple bundle, but are managed separately by the system administrator. When executing simple commands, the system administrator should take care to ensure that the executables are where the JSON file expects them to be and that they use the Cog environment variables for accessing arguments and options.
 
-For example, here is an example of what a secured_ping.json file would look like. The `sping.sh` script is placed in `/home/relay/bin` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not apart of the bundle, so an administrator can change the script as much as they need to as long as they don't change the inputs that are expected in the command.
+For example, here is an example of what a secured_ping.json file would look like. The `sping.sh` script is placed in `/home/relay/bin` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not apart of the bundle, so an administrator can change the script as much as they need without restarting any Cog process, given that they don't change the inputs that are expected in the command.
 ```
 {
   "commands": [
@@ -36,15 +42,15 @@ For example, here is an example of what a secured_ping.json file would look like
       "name": "sping",
       "env_vars": {"VPN_USER": "Leia",
                    "VPN_PASSWD": "Hans"},
-      "executable": "/home/relay/bin/sping.py",
+      "executable": "/home/relay/bin/sping.sh",
       "enforcing": false,
-      "documentation": ["ping <host> - send ICMP ECHO_REQUEST packets to network hosts;",
-                        " the packets are sent 3 times"]
+      "documentation": "ping <host> - send ICMP ECHO_REQUEST packets to network hosts;",
       "calling_convention": "bound"
     }
   ],
   "bundle": {
     "name": "secured_ping",
+
     "install": "/usr/bin/touch /tmp/sping.installed"
   },
   "rules": [],
@@ -53,10 +59,11 @@ For example, here is an example of what a secured_ping.json file would look like
 ```
 
 ## Standard Bundles
-**Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. Standard bundles do include a config.json file that describes the bundle (just like the Simple bundle) as well as a manifest.json that describes what files are in the bundle. Remember these commands are managed under Relay and as a result, the working directory for the commands in this type of bundle is set within Relay. An example of this type of bundle is the AWS bundle located here: https://github.com/operable/mist.
 
+**Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. Standard bundles do include a `config.json` file that describes the bundle (just like the Simple bundle) as well as a `manifest.json` that describes what files are in the bundle. Remember these commands are managed under Relay and as a result, the working directory for the commands in this type of bundle is set within Relay. An example of this type of bundle is the AWS bundle located here: https://github.com/operable/mist.
 
 ## Description of JSON fields
+
 Here is a layout of the possible fields in the required JSON file and how you use them.
 * "bundle": string; The general bundle information
   - "name": string; The name of the bundle
