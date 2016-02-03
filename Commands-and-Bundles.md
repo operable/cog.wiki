@@ -41,7 +41,7 @@ I have just executed the `help` command from the `operable` command bundle. From
 
 If you view your chatbot as a kind of "shared command line", then commands are like the executables in your terminal. In fact, you might recognize several commands from the `operable` namespace above from your everyday terminal usage: `echo`, `wc`, `sort`, etc.
 
-Command may need some additional information that would not be shared on the "shared command line", but will have to be setup by an administrator, such as an OAuth key. See the section on [Command Configuration Injection](https://github.com/operable/cog/wiki/How-do-I-setup-command-execution-specific-configurations%3F) for more information on how to get the data you need. 
+Command may need some additional information that would not be shared on the "shared command line", but will have to be setup by an administrator, such as an OAuth key. See the section on [Command Configuration Injection](https://github.com/operable/cog/wiki/How-do-I-setup-command-execution-specific-configurations%3F) for more information on how to get this data for command execution. 
 
 # Bundles
 
