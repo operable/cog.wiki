@@ -2,7 +2,7 @@ Now that you know what a Cog bundle is, how do you build one? There are two diff
 
 ## What is a Cog acceptable environment variable?
 
-I'm glad that you asked. The following is a list of protected environment variables that Cog uses when executing commands. Cog sets any arguments passed to commands as environment variables. For example, the following variables will be set as the result of a command with 3 arguments as input `mycommand foo bar baz`.
+I'm glad that you asked. Environment variables using the prefix `COG_` are reserved for Cog's use. The following is a list of protected environment variables that Cog uses when executing commands. Cog sets any arguments passed to commands as environment variables. For example, the following variables will be set as the result of a command with 3 arguments as input `mycommand foo bar baz`.
   * COG_ARGC=3
   * COG_ARGV_0="foo"
   * COG_ARGV_1="bar"
