@@ -1,4 +1,4 @@
-Now that you know what a Cog bundle is, how do you build one? There are two different types of command bundles: **simple** and **standard**. Bundles can be written using any language of choice. Languages that have been tested so far: Python and Ruby. Bundles all have access to the Cog acceptable environment variables. 
+Now that you know what a Cog bundle is, how do you build one? There are two different types of command bundles: **simple** and **standard**. Bundles can be written using any language of choice. Languages that have been tested so far: Python and Ruby, but feel free to explore with others. Bundles all have access to the Cog acceptable environment variables. 
 
 ## What is a Cog acceptable environment variable?
 
