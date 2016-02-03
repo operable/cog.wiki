@@ -6,7 +6,7 @@ Some commands need specific tokens, secrets or basic configuration settings for 
 First, you will need to set the `$COG_COMMAND_CONFIG_ROOT` environment variable on the Relay server. (Remember, environment variables in the `COG_` namespace are reserved for Cog's use.) This variable should be set to any location on your Relay server where you can keep your command configuration files. Relay uses this variable to determine where to look in order to find potential command execution configurations. Keep in mind that these configuration files will possibly contain passwords and other potentially sensitive information. 
 
 ## Directory Structure
-The directory structure for `$COG_COMMAND_CONFIG_ROOT`, should be setup such that you can add directory names that are the equivalent to the names of any bundles that you have installed that require a command configuration file. In this directory, place a `config.json` file containing all key-value pairs of the necessary information needed for execution. The directory and `config.json` file is only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit the entire structure - environment variable setting included. 
+The directory structure for `$COG_COMMAND_CONFIG_ROOT`, should be setup such that you can add directory names that are the equivalent to the names of any bundles that you have installed that require a command configuration file. In this directory, place a `config.json` file containing all key-value pairs of the necessary information needed for execution. The directory and `config.json` file are only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit the entire structure. 
 
 For example, for a hypothetical `github` bundle, you will have a `github` directory under the `$COG_COMMAND_CONFIG_ROOT` directory. Remember, there's no need for the bundle directory or file if there is no need for any command execution configuration. Notice how there is no `operable` directory listed in this example.
 ```
@@ -17,10 +17,10 @@ my_command_config_root_dir
       └── config.json
 ```
 
-When setting permissions on the directory and files, please be sure the permissions are set such that the configurations files are readable by the user executing Cog's Relay servers.
+When setting permissions on the directory and files, please be sure the permissions are set such that the configuration files are readable by the user executing Cog's Relay servers.
 
 ## Contents
-The contents of the `config.json` file should contain all key-value pairs of any necessary information required for command execution. Any configuration items that start with the prefix `COG_` will be filtered out and not used. `COG_` is a protected namespace. All configuration items placed in the configuration file will be injected into and made available in **every** command of the bundle. 
+The contents of the `config.json` file should contain all key-value pairs of any necessary information required for command execution. Any configuration items that start with the prefix `COG_` will be filtered out and not used. `COG_` is a protected namespace. All configuration items placed in the configuration file will be injected into and made available in **every** command of the bundle. This means that if there is a command configuration file for a bundle, every command, whether or not the data is needed for the command, will have access to that data.
 
 If you have a `config.json` file that is empty, no problem, no configuration will be injected just as if it didn't exist in the first place.
 
