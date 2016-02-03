@@ -82,7 +82,7 @@ my_cog_bundle
   └── manifest.json
 ```
 
-For **standard** bundles, the bundle file must be generated and have the `.cog` extension. 
+For **standard** bundles, the bundle file must be generated and have the `.cog` extension. **MORE coming**
 
 The [Mist](https://github.com/operable/mist) repository is an example of a standard type of bundle. It executes AWS EC2 and S3 commands.
 
