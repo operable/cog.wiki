@@ -50,7 +50,6 @@ For example, here is an example of what a secured_ping.json file would look like
   ],
   "bundle": {
     "name": "secured_ping",
-
     "install": "/usr/bin/touch /tmp/sping.installed"
   },
   "rules": [],
