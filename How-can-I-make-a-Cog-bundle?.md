@@ -32,34 +32,59 @@ There are other Cog specific variables that are available for use within any com
 
 These are the simplest type of command bundles consisting only of a JSON file. The JSON file has variables that refer to commands that can be executed via an executable that is able to access Cog acceptable environment variables. The executables are not apart of the managed simple bundle, but are managed separately by the system administrator. When executing simple commands, the system administrator should take care to ensure that the executables are where the JSON file expects them to be and that they use the Cog environment variables for accessing arguments and options.
 
-For example, here is an example of what a secured_ping.json file would look like. The `sping.sh` script is placed in `/home/relay/bin` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not apart of the bundle, so an administrator can change the script as much as they need without restarting any Cog process, given that they don't change the inputs that are expected in the command.
+For **simple** bundles, the bundle file used within Cog's Relay is the `config.json` file. That's it. Very simple.
+
+For example, here is an example of what a secured_ping.json file would look like. The `secured_ping.sh` script is placed in `/home/relay/bin` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not apart of the bundle, so an administrator can change the script as much as they need without restarting any Cog process, given that they don't change the inputs that are expected in the command.
 ```
 {
   "commands": [
     {
       "version": "0.0.1",
       "options": [],
-      "name": "sping",
+      "name": "ping",
       "env_vars": {"VPN_USER": "Leia",
                    "VPN_PASSWD": "Hans"},
-      "executable": "/home/relay/bin/sping.sh",
+      "executable": "/home/relay/bin/secured_ping.sh",
       "enforcing": false,
       "documentation": "ping <host> - send ICMP ECHO_REQUEST packets to network hosts;",
       "calling_convention": "bound"
     }
   ],
   "bundle": {
-    "name": "secured_ping",
-    "install": "/usr/bin/touch /tmp/sping.installed"
+    "name": "ping",
+    "install": "/usr/bin/touch /tmp/ping.installed"
   },
   "rules": [],
   "permissions": [],
 }
 ```
+There are more [sample simple command bundles](https://github.com/operable/sample_simple_bundle) located in a separate repository.
 
 ## Standard Bundles
 
-**Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. Standard bundles do include a `config.json` file that describes the bundle (just like the Simple bundle) as well as a `manifest.json` that describes what files are in the bundle. Remember these commands are managed under Relay and as a result, the working directory for the commands in this type of bundle is set within Relay. An example of this type of bundle is the AWS bundle located here: https://github.com/operable/mist.
+**Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. Standard bundles do include a `config.json` file that describes the bundle (just like the Simple bundle) as well as a `manifest.json` that describes what files are in the bundle. Remember these commands are managed under Relay and as a result, the working directory for the commands in this type of bundle is set within Relay. 
+
+The basic directory structure may looking something like the following:
+```
+my_cog_bundle
+  ├── bin
+  │   │── my_install.sh
+  │   └── my_uninstall.sh
+  ├── commands
+  │   │── my_cog_command1.rb
+  │   └── my_cog_command2.rb
+  ├── lib
+  │   └── my_cog_bundle.rb
+  │── scripts
+  │   └── my_cog_bundle_script.sh
+  ├── Makefile
+  ├── config.json
+  └── manifest.json
+```
+
+For **standard** bundles, the bundle file must be generated and have the `.cog` extension. 
+
+The [Mist](https://github.com/operable/mist) repository is an example of a standard type of bundle. It executes AWS EC2 and S3 commands.
 
 ## Description of JSON fields
 
