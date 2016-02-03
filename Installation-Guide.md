@@ -65,7 +65,7 @@ erlang with the `--with-dirty-schedulers` flag.
    SLACK_API_TOKEN=xoxb-20157515591-OP7YOHgoc3D7PXH8yNHLB2p8 make
    ```
 
-   The bot should should up as a member but they wont be present in any rooms
+   The bot should show up as a member but they wont be present in any rooms
    until you invite them by mentioning them in a chat message or adding them to
    the room from their bot page on Slack.
 
