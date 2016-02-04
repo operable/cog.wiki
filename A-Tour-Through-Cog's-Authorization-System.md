@@ -40,7 +40,12 @@ Here we can see a rule that applies to a very specific invocation of a command. 
 
 As you can imagine, the ability to define rules like this offers a lot of power. We'll talk more in depth about rules later; the remainder of this document will delve into the specifics of the authorization system itself, explaining the its components and how they all work together.
 
-Rules can be viewed, created, and deleted using the `operable:rules` command.
+Rules can be viewed, created, and deleted using the `operable:rules` command. In particular, simple rules of the form `when command is <COMMAND> must have <PERMISSION>` can be created thusly:
+
+```
+!operable rules --add --for-command=<COMMAND> --permission=<PERMISSION>
+```
+Note that both `<COMMAND>` and `<PERMISSION>` must exist, and be typed as fully-qualified names.
 
 # Permissions
 
