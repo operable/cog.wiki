@@ -29,6 +29,9 @@ TODO
 
 TODO
 
+### Automated build from source install script
+[Download](https://github.com/operable/cog/blobs/master/scripts/setup.sh)
+
 ### Installing everything manually
 
 #### Double check that you have all the System Requirements above.
