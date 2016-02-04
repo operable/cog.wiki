@@ -30,8 +30,8 @@ That rule might look like this:
 
 ```
 when command is operable:bundle
-     and arg[0] == "disable"
-     and arg[1] == "prod"
+     with arg[0] == "disable"
+      and arg[1] == "prod"
 must have
    site:manage_prod and operable:manage_commands
 ```
