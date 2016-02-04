@@ -2,7 +2,7 @@
 
 <center>
 <img src="https://raw.githubusercontent.com/operable/corp-site/master/images/Cog_02.jpg?token=ABgu-eE4bh0r_s0GCG96ypzeJPCzv1zOks5WvMyawA%3D%3D"
- alt="Cog Logo" title="Cog" height="400"/>
+ alt="Cog Logo" style="display: block; margin-left: auto; margin-right: auto" title="Cog" height="400"/>
 </center>
 
 ### Introducing Cog
