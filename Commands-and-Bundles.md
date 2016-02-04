@@ -93,7 +93,7 @@ If on the other hand, your installation were to have two or more bundles that ha
 
 # Implementation Details
 
-Bundles may take one of two forms. The first, which we'll call a "standard" bundle, is simply a standard `zip` file with the extension `.cog` which has a few metadata files that describe the bundle's contents. This is the form you'll use if you have custom code to implement your chat commands and wish to package that code and distribute it in a bundle.
+Bundles may take one of two forms. The first, which we'll call a [standard](https://github.com/operable/cog/wiki/Building-Command-Bundles#standard-bundles) bundle, is simply a standard `zip` file with the extension `.cog` which has a few metadata files that describe the bundle's contents. This is the form you'll use if you have custom code to implement your chat commands and wish to package that code and distribute it in a bundle.
 
 ```
 my_bundle
@@ -102,7 +102,7 @@ my_bundle
   └── <other files and directories as needed>
 ```
 
-The other form of bundle is a "simple" bundle, which is essentially just the `config.json` file from the "standard" bundle. This form of bundle can be used to expose executables that are already on the system path, which may be installed "out of band", using OS packages, standard configuration management routes, etc.
+The other form of bundle is a [simple](https://github.com/operable/cog/wiki/Building-Command-Bundles#simple-bundles) bundle, which is essentially just the `config.json` file from the "standard" bundle. This form of bundle can be used to expose executables that are already on the system path, which may be installed "out of band", using OS packages, standard configuration management routes, etc.
 
 It should be noted that "simple" bundles can still be configured to accept arguments and options, but these will be exposed to the command code via [environment variables](https://github.com/operable/cog/wiki/Building-Command-Bundles#what-is-a-cog-acceptable-environment-variable). The `config.json` file thus serves to describe the command to Cog, to ensure that the proper permissions and rules are in place for the use of the command, and to instruct Cog how to interpret and expose invocation options to the command.
 
