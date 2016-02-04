@@ -34,7 +34,7 @@ These are the simplest type of command bundles consisting only of a JSON file. T
 
 For **simple** bundles, the bundle file used within Cog's Relay is the `config.json` file. That's it. Very simple. See the bottom section for details of the fields that are included in the file.
 
-For example, here is an example of what a secured_ping.json file would look like. The `secured_ping.sh` script is placed in `/home/relay/bin` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not apart of the bundle, so an administrator can change the script as much as they need without restarting any Cog process, given that they don't change the inputs that are expected in the command.
+For example, here is an example of what a secured_ping.json file would look like. The `secured_ping.sh` script is placed in `/path/to/` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not apart of the bundle, so an administrator can change the script as much as they need without restarting any Cog process, given that they don't change the inputs that are expected in the command.
 ```
 {
   "commands": [
@@ -44,7 +44,7 @@ For example, here is an example of what a secured_ping.json file would look like
       "name": "ping",
       "env_vars": {"VPN_USER": "Leia",
                    "VPN_PASSWD": "Hans"},
-      "executable": "/home/relay/bin/secured_ping.sh",
+      "executable": "/path/to/secured_ping.sh",
       "enforcing": false,
       "documentation": "ping <host> - send ICMP ECHO_REQUEST packets to network hosts;",
       "calling_convention": "bound"
