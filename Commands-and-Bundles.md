@@ -57,7 +57,7 @@ This sounds interesting, right? Come see how simple it is to [build a bundle](ht
 
 Bundles also contain an initial set of [permissions and authorization rules](https://github.com/operable/cog/wiki/A-Tour-Through-Cog's-Authorization-System) for their commands. When a bundle is installed, these permissions and accompanying rules are automatically created in the Cog system. These can be used as-is, or can be modified by Cog operators in whatever way suits their organization best.
 
-Recall that permissions are namespaced to the bundle they originate from, so installing a bundle's permissions will never conflict with any existing authorization system configurations you may have made. No users are automatically assigned any of these permissions, either.
+Since [permissions](https://github.com/operable/cog/wiki/A-Tour-Through-Cog's-Authorization-System#permissions) are namespaced to the bundle they originate from, installing a bundle's permissions will never conflict with any existing authorization system configurations you may have made. No users are automatically assigned any of these permissions, either.
 
 ## Example: The `operable` Bundle
 
@@ -93,7 +93,7 @@ If on the other hand, your installation were to have two or more bundles that ha
 
 # Implementation Details
 
-Bundles may take one of two forms. The first, which we'll call a "standard" bundle, is simply a standard `zip` file with the extension `.cog` which has a few metadata files that describe the bundle's contents. This is the form you'll use if you have custom code to implement your chat commands; that custom code will be packaged up and distributed in the bundle.
+Bundles may take one of two forms. The first, which we'll call a "standard" bundle, is simply a standard `zip` file with the extension `.cog` which has a few metadata files that describe the bundle's contents. This is the form you'll use if you have custom code to implement your chat commands and wish to package that code and distribute it in a bundle.
 
 ```
 my_bundle
@@ -102,6 +102,7 @@ my_bundle
   └── <other files and directories as needed>
 ```
 
-The other form of bundle is a "simple" bundle, which is essentially just the `config.json` file from the "standard" bundle. This form of bundle can be used to expose executables that are already on the system path, which may be installed from OS packages or standard configuration management routes. For instance, exposing the standard `ping` utility as a chat command would be as simple as writing the correct `config.json` file for it, without writing any actual code.
+The other form of bundle is a "simple" bundle, which is essentially just the `config.json` file from the "standard" bundle. This form of bundle can be used to expose executables that are already on the system path, which may be installed "out of band", using OS packages, standard configuration management routes, etc.
 
-It should be noted that "simple" bundles can still be configured to accept arguments and options, but these will be exposed to the command code via environment variables. The `config.json` file thus serves to describe the command to Cog, to ensure that the proper permissions and rules are in place for the use of the command, and to instruct Cog how to interpret and expose invocation options to the command.
+It should be noted that "simple" bundles can still be configured to accept arguments and options, but these will be exposed to the command code via [environment variables](https://github.com/operable/cog/wiki/Building-Command-Bundles#what-is-a-cog-acceptable-environment-variable). The `config.json` file thus serves to describe the command to Cog, to ensure that the proper permissions and rules are in place for the use of the command, and to instruct Cog how to interpret and expose invocation options to the command.
+
