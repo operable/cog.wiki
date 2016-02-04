@@ -32,7 +32,7 @@ There are other Cog specific variables that are available for use within any com
 
 These are the simplest type of command bundles consisting only of a JSON file. The JSON file has variables that refer to commands that can be executed via an executable that is able to access Cog acceptable environment variables. The executables are not apart of the managed simple bundle, but are managed separately by the system administrator. When executing simple commands, the system administrator should take care to ensure that the executables are where the JSON file expects them to be and that they use the Cog environment variables for accessing arguments and options.
 
-For **simple** bundles, the bundle file used within Cog's Relay is the `config.json` file. That's it. Very simple.
+For **simple** bundles, the bundle file used within Cog's Relay is the `config.json` file. That's it. Very simple. See the bottom section for details of the fields that are included in the file.
 
 For example, here is an example of what a secured_ping.json file would look like. The `secured_ping.sh` script is placed in `/home/relay/bin` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not apart of the bundle, so an administrator can change the script as much as they need without restarting any Cog process, given that they don't change the inputs that are expected in the command.
 ```
@@ -64,7 +64,7 @@ There are more [sample simple command bundles](https://github.com/operable/sampl
 
 **Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a JSON file. Standard bundles do include a `config.json` file that describes the bundle (just like the Simple bundle) as well as a `manifest.json` that describes what files are in the bundle. Remember these commands are managed under Relay and as a result, the working directory for the commands in this type of bundle is set within Relay. 
 
-The basic directory structure may looking something like the following:
+The basic directory structure may looking something like the following after generating the `.cog` file:
 ```
 my_cog_bundle
   ├── bin
@@ -78,15 +78,52 @@ my_cog_bundle
   │── scripts
   │   └── my_cog_bundle_script.sh
   ├── Makefile
+  ├── my_cog_bundle.cog
   ├── config.json
   └── manifest.json
 ```
 
-For **standard** bundles, the bundle file must be generated and have the `.cog` extension. **MORE coming**
+### Generating a `.cog` Bundle File
+
+For **standard** bundles, the bundle file must be generated and have the `.cog` extension. The .cog bundle file is a zip file containing the commands scripts, libraries, install scripts, `manifest.json` and `config.json` files. This `.cog` file is the bundle file that is placed in Relay in order to install bundles.
+
+The files in the commands, scripts, and bin directories are all at the discretion of the command writer.
+
+The `manifest.json` file consist of the list of file paths and their sha256 checksum values. Here is an example of what a `manifest.json` should look like. We recommend generating this file using a script and/or makefile.
+```
+{
+  "files": [
+    {
+      "path": "commands/my_command_1.sh", 
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }, 
+    {
+      "path": "commands/my_command_2.sh", 
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }, 
+    {
+      "path": "bin/my_command_install.sh", 
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }, 
+    {
+      "path": "bin/my_command_uninstall.sh", 
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }, 
+    {
+      "path": "lib/my_command_lib.sh", 
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }
+  ]
+}
+```
+
+The `config.json` is of the same format for standard commands as they are for simple commands. See the following section for details of the fields that are included in the file.
+
+Both JSON files should be validated to ensure that they are correct JSON formatting before zipping all the files into a `.cog` bundle file.
 
 The [Mist](https://github.com/operable/mist) repository is an example of a standard type of bundle. It executes AWS EC2 and S3 commands.
 
-## Description of JSON fields
+## Description of `config.json` fields
 
 Here is a layout of the possible fields in the required JSON file and how you use them.
 * "bundle": string; The general bundle information
@@ -107,5 +144,5 @@ Here is a layout of the possible fields in the required JSON file and how you us
      - "name": the option name
      - "short_flag": the single character equivalent for this option
   - "executable": string; Where on the system the executable is located
-  - "enforcing": true or false. This is set to true if you must have permissions in order to execute this command, if set to true, you must have rules and permissions populated
+  - "enforcing": true or false. This is set to true if you must have permissions in order to execute this command, if set to true, you **must** have rules and permissions populated
   - "calling_convention": "bound" or "all". This comes into play when pipelining commands together. If "all" is selected all the output is available to the next calling command, otherwise it is bound to only a small subset of data
