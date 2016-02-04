@@ -48,6 +48,7 @@
 |postgrex|||
 |probe|[[https://github.com/operable/probe][Repo]]|Apache 2|
 |ranch|||
+|sample_simple_bundle|[[https://github.com/operable/sample_simple_bundle][Repo]]|Apache 2|
 |slack|||
 |spanner|[[https://github.com/operable/spanner][Repo]]|Apache 2|
 |ssl_verify_hostname|||
