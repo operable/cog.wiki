@@ -55,7 +55,7 @@ This sounds interesting, right? Come see how simple it is to [build a bundle](ht
 
 ## Permissions and Rules
 
-Bundles also contain an initial set of permissions and authorization rules for their commands. When a bundle is installed, these permissions and accompanying rules are automatically created in the Cog system. These can be used as-is, or can be modified by Cog operators in whatever way suits their organization best.
+Bundles also contain an initial set of [permissions and authorization rules](https://github.com/operable/cog/wiki/A-Tour-Through-Cog's-Authorization-System) for their commands. When a bundle is installed, these permissions and accompanying rules are automatically created in the Cog system. These can be used as-is, or can be modified by Cog operators in whatever way suits their organization best.
 
 Recall that permissions are namespaced to the bundle they originate from, so installing a bundle's permissions will never conflict with any existing authorization system configurations you may have made. No users are automatically assigned any of these permissions, either.
 
