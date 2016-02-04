@@ -21,11 +21,47 @@ Cog installation consists of three main components:
 
 We have a few recommended ways to get up and running with your own Cog instance.
 
+### Installing on EC2 with an AMI
+
+We have everything you need to run Cog packaged up as an AMI. You'll need the
+[AWS Command Line Interface](https://aws.amazon.com/cli/) installed.
+
+1. Boot a new EC2 instance and save the instance id:
+
+   ```
+   INSTANCE_ID=$(aws ec2 run-instances \
+     --image-id ami-b34d64d9 \
+     --count 1 \
+     --instance-type t1.micro \
+     --key-name my-key \
+     --security-groups my-security-group \
+     --placement AvailabilityZone=us-east-1a \
+     --query "Instances[0].InstanceId" \
+     --output text)
+   ```
+
+2. Query for and save the public dns name for the `$INSTANCE_ID` from the
+   previous step.
+
+   ```
+   PUBLIC_DNS_NAME=$(aws ec2 describe-instances \
+     --instance-ids $INSTANCE_ID \
+     --query "Reservations[0].Instances[0].PublicDnsName" \
+     --output text)
+
+3. SSH into the new Cog instance with the `$PUBLIC_DNS_NAME` from the previous
+   step.
+
+   ```
+   ssh admin@$PUBLIC_DNS_NAME
+   ```
+
+4. Now that you have Cog running, skip ahead to
+   [creating a user for yourself](https://github.com/operable/cog/wiki/Installation-Guide#tell-the-bot-to-listen-to-you)
+   and
+   [installing a bundle](https://github.com/operable/cog/wiki/Installation-Guide#launch-a-relay-instance-and-install-a-bundle).
+
 ### Installing with Docker
-
-TODO
-
-### Installing as an AMI
 
 TODO
 
