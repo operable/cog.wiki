@@ -19,24 +19,23 @@ Keep up to date on all things Cog by following Operable on [Twitter]. Also, cont
 ## Alpha users, welcome!
 Let's get you started. Here are a few things you will need to do first.
 
-**Steps from zero to Cog:**
-
-1. Sign into Slack [insert slack channel stuffs]
-1. Somthing about a wiffle ball bat...
-1. Another thing
-
+1. **Sign into the Operable Slack Channel.** If you have not already been invited, send <mark@operable.io> an email with your personal email and name that you want to use in Slack. We will invite ASAP.
+1. Don't skip the first step, we want to help you through step #3 if you need it. This also allows us to gather real time feedback and improve Cog quickly.
+1. Head over to the [[Installation Guide]] and start installing Cog. Have questions, ask us!
+1. Once installed, make Cog do something. Read up on [[Commands and Bundles]]
+1. Do you want to expand Cog's command capabilities? Easy, start [[Building Command Bundles]].
 
 ## Communication
-Let's set expectations. If you have a question, concern, idea, helpful hint, or want to tell us that you are hungry, we are listening. In order to build off of this private alpha we ask that you be as candid with us as possible. You cannot hurt our feelings...too much. So that we can communicate as easily as possible we have several channels that you can use at anytime.
+Let's set expectations. If you have a question, concern, idea, helpful hint, or want to tell us that you are hungry, we are listening. In order to build off of this private alpha we ask that you be as candid with us as possible. You can't hurt our feelings...too much. So that we can communicate as easily as possible we have several channels that you can use at anytime.
 
 ### Use GitHub Issues
 Lorem about the use of these
 
-### QUICK RESPONSE: Alpha Users Slack Channel
+### Slack Channel
 Here are the steps to get into the Operable Alpha Slack channel.
 **TBD**
 
-### UX feedback
+### UX feedback anywhere
 Give us feedback, the good/bad/ugly. We want to know everything, so please keep notes (mental/paper/your-note-taking-app).   
 
 **User Experience questions we will be asking you**:
