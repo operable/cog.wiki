@@ -33,7 +33,7 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the
 
    ```
    INSTANCE_ID=$(aws ec2 run-instances \
-     --image-id ami-b34d64d9 \
+     --image-id ami-b3426bd9 \
      --count 1 \
      --instance-type t1.micro \
      --key-name my-key \
