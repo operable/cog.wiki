@@ -30,7 +30,7 @@ TODO
 TODO
 
 ### Automated build from source install script
-[Download](https://github.com/operable/cog/blobs/master/scripts/setup.sh)
+[Download](https://raw.githubusercontent.com/operable/cog/master/scripts/setup.sh)
 
 ### Installing everything manually
 
