@@ -1,9 +1,9 @@
 # <img src="https://raw.githubusercontent.com/operable/corp-site/master/images/operablelogo.png?token=ABgu-TqnhbCey3Ta_5xuSLuGr0cC1hZVks5WvN9TwA%3D%3D" alt="Operable Logo" title="Operable" />
 
-<center>
+<div align="center">
 <img src="https://raw.githubusercontent.com/operable/corp-site/master/images/Cog_02.jpg?token=ABgu-eE4bh0r_s0GCG96ypzeJPCzv1zOks5WvMyawA%3D%3D"
  alt="Cog Logo" style="display: block; margin-left: auto; margin-right: auto" title="Cog" height="400"/>
-</center>
+</div>
 
 ### Introducing Cog
 **Cog** brings the power of the command line to the place you collaborate with your team all the time -- your chat window.
