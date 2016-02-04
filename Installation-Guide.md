@@ -62,7 +62,7 @@ erlang with the `--with-dirty-schedulers` flag.
 2. Run the bot with the new token you just created:
 
    ```
-   SLACK_API_TOKEN=xoxb-20157515591-OP7YOHgoc3D7PXH8yNHLB2p8 make
+   SLACK_API_TOKEN=xoxb-20147516691-OP7YOHgoc3D7PXEjyNHLB2p7 make
    ```
 
    The bot should show up as a member but they wont be present in any rooms
