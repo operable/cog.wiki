@@ -194,8 +194,7 @@ we need to setup Relay, the execution engine of Cog.
    COG_COMMAND_CONFIG_ROOT=command_config scripts/start.sh
    ```
 
-   To learn more about command config read our page on [[Dynamic Command
-   Configuration|Dynamic-Command-Configuration]].
+   To learn more about command config read our page on [[Dynamic Command Configuration|Dynamic-Command-Configuration]].
 
 4. Test our your new command by running this in your chat window:
 
