@@ -19,7 +19,7 @@
 
 **Developing Command Bundles**
 
-* [[How can I make a bundle?]]
+* [[Building Command Bundles]]
 
 **HTTP API**
 
