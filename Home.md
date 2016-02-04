@@ -1,11 +1,10 @@
 # <img src="https://raw.githubusercontent.com/operable/corp-site/master/images/operablelogo.png?token=ABgu-TqnhbCey3Ta_5xuSLuGr0cC1hZVks5WvN9TwA%3D%3D" alt="Operable Logo" title="Operable" />
 
 <img src="https://raw.githubusercontent.com/operable/corp-site/master/images/Cog_02.jpg?token=ABgu-eE4bh0r_s0GCG96ypzeJPCzv1zOks5WvMyawA%3D%3D"
- alt="Cog Logo" title="Cog" align="left" height="400" caption="** version : ** private alpha
-"/>
+ alt="Cog Logo" title="Cog" align="left" height="400"/>
 
- ### Introducing Cog
- **Cog** brings the power of the command line to the place you collaborate with your team all the time -- your chat window.
+### Introducing Cog
+**Cog** brings the power of the command line to the place you collaborate with your team all the time -- your chat window.
 
 Powerful access control means you can collaborate around even the most sensitive tasks with confidence. A focus on extensibility and adaptability means that you can respond quickly to the unexpected, without your team losing visibility.
 
@@ -19,9 +18,10 @@ Keep up to date on all things Cog by following Operable on [Twitter]. Also, cont
 Let's get you started. Here are a few things you will need to do first.
 
 **Steps from zero to Cog:**
+
 1. Sign into Slack [insert slack channel stuffs]
-2. Somthing about a wiffle ball bat...
-3. Another thing
+1. Somthing about a wiffle ball bat...
+1. Another thing
 
 
 ## Communication
@@ -37,11 +37,12 @@ Here are the steps to get into the Operable Alpha Slack channel.
 Give us feedback, the good/bad/ugly. We want to know everything, so please keep notes (mental/paper/your-note-taking-app).   
 
 **User Experience questions we will be asking you**:
+
 1. Cog installation
-2. Documentation usage
-3. Bundle installation
-4. Command / bundle creation
-5. Cog use in Slack
+1. Documentation usage
+1. Bundle installation
+1. Command / bundle creation
+1. Cog use in Slack
 
 
 [home]: http://operable.io
