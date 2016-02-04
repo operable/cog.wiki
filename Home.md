@@ -28,24 +28,26 @@ Let's get you started. Here are a few things you will need to do first.
 ## Communication
 Let's set expectations. If you have a question, concern, idea, helpful hint, or want to tell us that you are hungry, we are listening. In order to build off of this private alpha we ask that you be as candid with us as possible. You can't hurt our feelings...too much. So that we can communicate as easily as possible we have several channels that you can use at anytime.
 
-### Use GitHub Issues
-Lorem about the use of these
+### GitHub Issues
+If you find an issue, please write it up as a [GitHub Issue]
 
 ### Slack Channel
-Here are the steps to get into the Operable Alpha Slack channel.
-**TBD**
+If you are not in the Operable Alpha Slack channel, send Mark Imbriaco <mark@operable.io> a note with your name and preferred Slack invite email address.
 
-### UX feedback anywhere
-Give us feedback, the good/bad/ugly. We want to know everything, so please keep notes (mental/paper/your-note-taking-app).   
+## User experience feedback
+Much like communication states above, we want to know how your experience is going. Give us feedback, the good/bad/ugly. We want to know everything, so please keep notes (mental/paper/your-favorite-note-taking-app).   
 
-**User Experience questions we will be asking you**:
+**Some user experience areas we will be asking you about are**:
 
 1. Cog installation
 1. Documentation usage
 1. Bundle installation
 1. Command / bundle creation
-1. Cog use in Slack
+1. Cog use in your Slack channel
+1. Team sharing
+1. What are we missing, not considering?
 
 
 [home]: http://operable.io
 [twitter]: https://twitter.com/operableinc
+[GitHub Issue]: https://github.com/operable/cog/issues/new
