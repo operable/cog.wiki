@@ -1,57 +1,57 @@
-|Name|Homepage|License|
-|----+--------+-------|
-|adz|[[https://github.com/operable/adz][Repo]]|Apache 2|
-|carrier|[[https://github.com/operable/carrier][Repo]]|Apache 2|
-|comeonin|[[https://github.com/elixircnx/comeonin][Repo]]| BSD, [[https://github.com/elixircnx/comeonin/blob/358e9287d8ba51dbcb7a1f7cc7f784e1058bb427/LICENSE][Other]]|
-|cowboy|[[https://github.com/ninenines/cowboy][Repo]]|[[https://github.com/ninenines/cowboy/blob/dbb636034f20736e16eb9d6c809217c9525b6cbd/LICENSE][Attribution Required]]|
-|cowlib|[[https://github.com/ninenines/cowlib][Repo]]|[[https://github.com/ninenines/cowlib/blob/d0cd6dcb338425a24f85f37ab1ba6d9aeaca89bb/LICENSE][Attribution Required]]|
-|decimal|[[https://github.com/ericmj/decimal][Repo]]|[[https://github.com/ericmj/decimal/blob/17e032cac277d6d2187f037d4459faa1ed1c7169/README.md][Apache 2]]|
-|earmark|[[https://github.com/pragdave/earmark][Repo]]|[[https://github.com/pragdave/earmark/blob/b94d98f836e60c4a79c34e2174a1af5122742c6d/LICENSE][Apache 2]]|
-|ecto|[[https://github.com/elixir-lang/ecto][Repo]]|[[https://github.com/elixir-lang/ecto/blob/f7ddab08d4617b41d53d4ed907b183603340634a/LICENSE][Apache 2]]|
-|emqttc|[[https://github.com/emqtt/emqttc][Repo]]|[[https://github.com/emqtt/emqttc/blob/394854c9f89bd9ed1b2bd9fef5a8b9a966cd5327/LICENSE][MIT]]|
-|emqttd|[[https://github.com/emqtt/emqttd][Repo]]|[[https://github.com/emqtt/emqttd/blob/be8457821c443f342e06fa3e1960e7865262ec4d/LICENSE][MIT]]|
-|enacl|[[https://github.com/jlouis/enacl][Repo]]|[[https://github.com/jlouis/enacl/blob/03f93c4f7d0cb56b5a86b445cb004a3a8de2278b/LICENSE][MIT]]|
-|erlcloud|[[https://github.com/erlcloud/erlcloud][Repo]]|[[https://github.com/erlcloud/erlcloud/blob/e22cce1371a21106bc9b791bef7e8ff0d391c234/COPYRIGHT][Attribution Required]]|
-|esockd|[[https://github.com/emqtt/esockd][Repo]]|[[https://github.com/emqtt/esockd/blob/e6c27801bb5331d064081ef6d6af291a2878038c/README.md][MIT]]|
-|ex_doc|[[https://github.com/elixir-lang/ex_doc][Repo]]|[[https://github.com/elixir-lang/ex_doc/blob/0f3e229beac513c9cf2e02a96b92d2e3d30b1699/LICENSE][Apache 2]]|
-|exjsx|[[https://github.com/talentdeficit/exjsx][Repo]]|[[https://github.com/talendeficit/exjsx/blob/53db5d995b1b070e3883381e9acb195969137f67/LICENSE][MIT]]|
-|exml|[[https://github.com/paulgray/exml][Repo]]|[[https://github.com/paulgray/exml/blob/d04d0dfc956bd2bf5d9629a7524c6840eb02df28/LICENSE][MIT]]|
-|fs|[[https://github.com/synrc/fs][Repo]]|[[https://github.com/synrc/fs/blob/812449edbf4c756c54ed2373e1c7353fe74c036a/LICENSE][Attribution Required]]|
-|fumanchu|[[https://github.com/operable/fumanchu][Repo]]|Apache 2|
-|gen_logger|||
-|getopt|||
-|goldrush|||
-|gproc|||
-|hackney|||
-|hedwig|||
-|html_entities|||
-|httpoison|||
-|httpotion|||
-|ibrowse|||
-|idna|||
-|jsx|||
-|lager|||
-|lager_logger|||
-|lhttpc|||
-|meck|||
-|mix_test_watch|||
-|mochiweb|||
-|phoenix|||
-|phoenix_ecto|||
-|phoenix_html|||
-|phoenix_live_reload|||
-|piper|[[https://github.com/operable/piper][Repo]]|Apache 2|
-|plug|||
-|poison|||
-|poolboy|||
-|porcelain|||
-|postgrex|||
-|probe|[[https://github.com/operable/probe][Repo]]|Apache 2|
-|ranch|||
-|sample_simple_bundle|[[https://github.com/operable/sample_simple_bundle][Repo]]|Apache 2|
-|slack|||
-|spanner|[[https://github.com/operable/spanner][Repo]]|Apache 2|
-|ssl_verify_hostname|||
-|tentacat|||
-|uuid|||
-|websocket_client|||
+| Name                 | Homepage | License              |
+|----------------------+----------+----------------------|
+| adz                  | [[https://github.com/operable/adz][Repo]]     | Apache 2             |
+| carrier              | [[https://github.com/operable/carrier][Repo]]     | Apache 2             |
+| comeonin             | [[https://github.com/elixircnx/comeonin][Repo]]     | BSD, [[https://github.com/elixircnx/comeonin/blob/358e9287d8ba51dbcb7a1f7cc7f784e1058bb427/LICENSE][Other]]           |
+| cowboy               | [[https://github.com/ninenines/cowboy][Repo]]     | [[https://github.com/ninenines/cowboy/blob/dbb636034f20736e16eb9d6c809217c9525b6cbd/LICENSE][Attribution Required]] |
+| cowlib               | [[https://github.com/ninenines/cowlib][Repo]]     | [[https://github.com/ninenines/cowlib/blob/d0cd6dcb338425a24f85f37ab1ba6d9aeaca89bb/LICENSE][Attribution Required]] |
+| decimal              | [[https://github.com/ericmj/decimal][Repo]]     | [[https://github.com/ericmj/decimal/blob/17e032cac277d6d2187f037d4459faa1ed1c7169/README.md][Apache 2]]             |
+| earmark              | [[https://github.com/pragdave/earmark][Repo]]     | [[https://github.com/pragdave/earmark/blob/b94d98f836e60c4a79c34e2174a1af5122742c6d/LICENSE][Apache 2]]             |
+| ecto                 | [[https://github.com/elixir-lang/ecto][Repo]]     | [[https://github.com/elixir-lang/ecto/blob/f7ddab08d4617b41d53d4ed907b183603340634a/LICENSE][Apache 2]]             |
+| emqttc               | [[https://github.com/emqtt/emqttc][Repo]]     | [[https://github.com/emqtt/emqttc/blob/394854c9f89bd9ed1b2bd9fef5a8b9a966cd5327/LICENSE][MIT]]                  |
+| emqttd               | [[https://github.com/emqtt/emqttd][Repo]]     | [[https://github.com/emqtt/emqttd/blob/be8457821c443f342e06fa3e1960e7865262ec4d/LICENSE][MIT]]                  |
+| enacl                | [[https://github.com/jlouis/enacl][Repo]]     | [[https://github.com/jlouis/enacl/blob/03f93c4f7d0cb56b5a86b445cb004a3a8de2278b/LICENSE][MIT]]                  |
+| erlcloud             | [[https://github.com/erlcloud/erlcloud][Repo]]     | [[https://github.com/erlcloud/erlcloud/blob/e22cce1371a21106bc9b791bef7e8ff0d391c234/COPYRIGHT][Attribution Required]] |
+| esockd               | [[https://github.com/emqtt/esockd][Repo]]     | [[https://github.com/emqtt/esockd/blob/e6c27801bb5331d064081ef6d6af291a2878038c/README.md][MIT]]                  |
+| ex_doc               | [[https://github.com/elixir-lang/ex_doc][Repo]]     | [[https://github.com/elixir-lang/ex_doc/blob/0f3e229beac513c9cf2e02a96b92d2e3d30b1699/LICENSE][Apache 2]]             |
+| exjsx                | [[https://github.com/talentdeficit/exjsx][Repo]]     | [[https://github.com/talendeficit/exjsx/blob/53db5d995b1b070e3883381e9acb195969137f67/LICENSE][MIT]]                  |
+| exml                 | [[https://github.com/paulgray/exml][Repo]]     | [[https://github.com/paulgray/exml/blob/d04d0dfc956bd2bf5d9629a7524c6840eb02df28/LICENSE][MIT]]                  |
+| fs                   | [[https://github.com/synrc/fs][Repo]]     | [[https://github.com/synrc/fs/blob/812449edbf4c756c54ed2373e1c7353fe74c036a/LICENSE][Attribution Required]] |
+| fumanchu             | [[https://github.com/operable/fumanchu][Repo]]     | Apache 2             |
+| gen_logger           | [[https://github.com/emqtt/gen_logger][Repo]]     | [[https://github.com/emqtt/gen_logger/blob/f985723843926f1814818bf63646b3dedf5c9fb3/LICENSE][MIT]]                  |
+| getopt               | [[https://github.com/jcomellas/getopt][Repo]]     | [[https://github.com/jcomellas/getopt/blob/4b03285d9ef6e84691ef1c4b621958254e4864fb/LICENSE.txt][MIT]]                  |
+| goldrush             | [[https://github.com/DeadZen/goldrush][Repo]]     | [[https://github.com/DeadZen/goldrush/blob/9abd34b98216448d8093c17ce59c39cb1afb2700/LICENSE][MIT]]                  |
+| gproc                | [[https://github.com/uwiger/gproc][Repo]]     | [[https://github.com/uwiger/gproc/blob/9ae8d8feabef1464536552f6608a93e492bf7743/LICENSE][EPL]]                  |
+| hackney              | [[https://github.com/benoitc/hackney][Repo]]     | [[https://github.com/benoitc/hackney/blob/aef7e31c8780e7f9d197cde0277f63f5d07c5d4e/LICENSE][Apache 2]]             |
+| hedwig               | [[https://github.com/scrogson/hedwig][Repo]]     | [[https://github.com/scrogson/hedwig/blob/e523c09b5f2a855f15c4bf9cf9a47ef3790b7988/LICENSE][MIT]]                  |
+| html_entities        | [[https://github.com/martinsvalin/html_entities][Repo]]     | [[https://github.com/martinsvalin/html_entities/blob/bc417c07610cae47c5264549ee1834aede9d20c0/LICENSE.txt][Attribution Required]] |
+| httpoison            | [[https://github.com/edgurgel/httpoison][Repo]]     | [[https://github.com/edgurgel/httpoison/blob/cc81c6de01118bf61693220116b6cd7038b15a62/LICENSE][MIT]]                  |
+| httpotion            | [[https://github.com/myfreeweb/httpotion][Repo]]     | [[https://github.com/myfreeweb/httpotion/blob/0e8cf02941d1ad8023c317edd1bba8866b47dded/UNLICENSE][Public Domain]]        |
+| ibrowse              |          |                      |
+| idna                 |          |                      |
+| jsx                  |          |                      |
+| lager                |          |                      |
+| lager_logger         |          |                      |
+| lhttpc               |          |                      |
+| meck                 |          |                      |
+| mix_test_watch       |          |                      |
+| mochiweb             |          |                      |
+| phoenix              |          |                      |
+| phoenix_ecto         |          |                      |
+| phoenix_html         |          |                      |
+| phoenix_live_reload  |          |                      |
+| piper                | [[https://github.com/operable/piper][Repo]]     | Apache 2             |
+| plug                 |          |                      |
+| poison               |          |                      |
+| poolboy              |          |                      |
+| porcelain            |          |                      |
+| postgrex             |          |                      |
+| probe                | [[https://github.com/operable/probe][Repo]]     | Apache 2             |
+| ranch                |          |                      |
+| sample_simple_bundle | [[https://github.com/operable/sample_simple_bundle][Repo]]     | Apache 2             |
+| slack                |          |                      |
+| spanner              | [[https://github.com/operable/spanner][Repo]]     | Apache 2             |
+| ssl_verify_hostname  |          |                      |
+| tentacat             |          |                      |
+| uuid                 |          |                      |
+| websocket_client     |          |                      |
