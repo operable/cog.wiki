@@ -106,3 +106,60 @@ who you are and run a command.
      --chat-provider "Slack" \
      --handle "vanslack"
    ```
+
+#### Launch a Relay instance and install a bundle
+
+So we've setup Cog and connected it to our chat room, but to run some commands
+we need to setup Relay, the execution engine of Cog.
+
+1. Pull down and build relay.
+
+   ```
+   git clone git@github.com:operable/relay.git
+   cd relay
+   mix deps.get
+   scripts/start.sh
+   ```
+
+2. Bundle up the mist bundle (AWS related commands)
+
+   ```
+   git clone git@github.com:operable/mist.git
+   cd mist
+   make
+   ```
+
+3. Install the mist bundle.
+
+   To install a bundle, drop the `.cog` file in Relay's `bundles/` directory
+   and restart Relay.
+
+   ```
+   cp mist/mist.cog relay/bundles
+   cd relay
+   scripts/start.sh
+   ```
+
+   You should see the following in Relay's logs:
+
+   ```
+   Bundle file /relay/pending/mist.cog has been successfully deployed to /relay/bundles/mist
+   ```
+
+   NOTE: If you see an error like the following:
+
+   ```
+   Install script /relay/bundles/mist/bin/install.sh exited with status 1: sudo: no tty present and no askpass program specified
+   ```
+
+   Run `sudo visudo` and include the following before exiting:
+
+   ```
+   %admin  ALL=(ALL) NOPASSWD: ALL
+   ```
+
+4. Test our your new command by running this in your chat window:
+
+   ```
+   @cog mist:ec2-find --region us-east-1a
+   ```
