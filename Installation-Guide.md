@@ -147,13 +147,13 @@ we need to setup Relay, the execution engine of Cog.
    You should see the following in Relay's logs:
 
    ```
-   Bundle file /relay/pending/mist.cog has been successfully deployed to /relay/bundles/mist
+   Bundle file relay/pending/mist.cog has been successfully deployed to relay/bundles/mist
    ```
 
    If you see an error like the following:
 
    ```
-   Install script /relay/bundles/mist/bin/install.sh exited with status 1: sudo: no tty present and no askpass program specified
+   Install script relay/bundles/mist/bin/install.sh exited with status 1: sudo: no tty present and no askpass program specified
    ```
 
    Run `sudo visudo` and include the following before exiting:
@@ -178,7 +178,7 @@ we need to setup Relay, the execution engine of Cog.
    First we need to create a config file for the mist bundle.
 
    ```
-   mkdir -p command_config/mist
+   mkdir -p relay/command_config/mist
    ```
 
    Create a file at `command_config/mist/config.json` that looks like this:
