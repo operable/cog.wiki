@@ -1,14 +1,12 @@
-# Command Configuration Injection
-
 Some commands need specific tokens, secrets or basic configuration settings for execution. There are variables that need to be set before accessing your accounts at, for example, AWS or Github. This is where command configuration injection comes into play. If you have a bundle or command that needs a key set before use, there are a couple of steps that you need to take and Cog will access that information for each execution of the command.
 
 ## Environment Variable `$COG_COMMAND_CONFIG_ROOT`
 
-First, you will need to set the `$COG_COMMAND_CONFIG_ROOT` environment variable on the Relay server. (Remember, environment variables in the `COG_` namespace are reserved for Cog's use.) This variable should be set to any location on your Relay server where you can keep your command configuration files. Relay uses this variable to determine where to look in order to find potential command execution configurations. Keep in mind that these configuration files will possibly contain passwords and other potentially sensitive information. 
+First, you will need to set the `$COG_COMMAND_CONFIG_ROOT` environment variable on the Relay server. (Remember, environment variables in the `COG_` namespace are reserved for Cog's use.) This variable should be set to any location on your Relay server where you can keep your command configuration files. Relay uses this variable to determine where to look in order to find potential command execution configurations. Keep in mind that these configuration files will possibly contain passwords and other potentially sensitive information.
 
 ## Directory Structure
 
-The directory structure for `$COG_COMMAND_CONFIG_ROOT`, should be setup such that you can add directory names that are the equivalent to the names of any bundles that you have installed that require a command configuration file. In this directory, place a `config.json` file containing all key-value pairs of the necessary information needed for execution. The directory and `config.json` file are only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit the entire structure. 
+The directory structure for `$COG_COMMAND_CONFIG_ROOT`, should be setup such that you can add directory names that are the equivalent to the names of any bundles that you have installed that require a command configuration file. In this directory, place a `config.json` file containing all key-value pairs of the necessary information needed for execution. The directory and `config.json` file are only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit the entire structure.
 
 For example, for a hypothetical `github` bundle, you will have a `github` directory under the `$COG_COMMAND_CONFIG_ROOT` directory. Remember, there's no need for the bundle directory or file if there is no need for any command execution configuration. Notice how there is no `operable` directory listed in this example.
 ```
