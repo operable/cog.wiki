@@ -12,14 +12,14 @@
 * [[Command Pipelines]]
 * [[Dynamic Command Configuration]]
 
-**Contributing**
-
-* [[Useful Issue Searches]]
-* [[Command Brainstorm]]
-
 **HTTP API**
 
 * [[Overview]]
 * [[Users]]
+
+**Contributing**
+
+* [[Useful Issue Searches]]
+* [[Command Brainstorm]]
 
 
