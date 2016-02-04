@@ -1,34 +1,25 @@
-**Intro**
-* [[Why Cog?]]
-
-**Installation**
-
-* [[Lorem]]
-
 **Getting Started**
 
-* [[First things first]]
-* [[Bundles]]
+* [[Installation Guide]]
+* [[Commands and Bundles]]
+* [[Building Command Bundles]]
 
-**Use cases**
+**Learning More**
 
-* [[I need to find gifs]]
-* [[I need to make things NOT explode.]]
+* [[The Architecture of the Cog System]]
+* [[A Tour Through Cog's Authorization System]]
+* [[Managing Bundles]]
+* [[Command Pipelines]]
+* [[Dynamic Command Configuration]]
 
-**Developing Command Bundles**
+**HTTP API**
 
-* [[What is a bundle]]
-* [[How can I make a bundle?]]
+* [[Overview]]
+* [[Users]]
 
-**Troubleshooting**
+**Contributing**
 
-* [[How does Cog work?]]
+* [[Useful Issue Searches]]
+* [[Command Brainstorm]]
 
-**Advanced uses of Cog**
-
-* [[Awesome stuffs]]
-
-**Cog for Enterprise**
-
-* [[Strange new world...]]
 
