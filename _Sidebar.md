@@ -1,10 +1,10 @@
-** Getting Started **
+**Getting Started**
 
 * [[Installation Guide]]
 * [[Commands and Bundles]]
 * [[Building Command Bundles]]
 
-** Learning More **
+**Learning More**
 
 * [[The Architecture of the Cog System]]
 * [[A Tour Through Cog's Authorization System]]
