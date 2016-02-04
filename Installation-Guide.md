@@ -131,11 +131,11 @@ we need to setup Relay, the execution engine of Cog.
 
 3. Install the mist bundle.
 
-   To install a bundle, drop the `.cog` file in Relay's `bundles/` directory
+   To install a bundle, drop the `.cog` file in Relay's `pending/` directory
    and restart Relay.
 
    ```
-   cp mist/mist.cog relay/bundles
+   cp mist/mist.cog relay/pending/.
    cd relay
    scripts/start.sh
    ```
