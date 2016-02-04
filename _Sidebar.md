@@ -1,6 +1,7 @@
 ** Getting Started **
 
 * [[Installation Guide]]
+* [[Commands and Bundles]]
 * [[Building Command Bundles]]
 
 ** Learning More **
@@ -8,7 +9,6 @@
 * [[The Architecture of the Cog System]]
 * [[A Tour Through Cog's Authorization System]]
 * [[Managing Bundles]]
-* [[Commands and Bundles]]
 * [[Command Pipelines]]
 * [[Dynamic Command Configuration]]
 
