@@ -41,7 +41,7 @@ I have just executed the `help` command from the `operable` command bundle. From
 
 If you view your chatbot as a kind of "shared command line", then commands are like the executables in your terminal. In fact, you might recognize several commands from the `operable` namespace above from your everyday terminal usage: `echo`, `wc`, `sort`, etc.
 
-Command may need some additional information that would not be shared on the "shared command line", but will have to be setup by an administrator, such as an OAuth key. See the section on [Command Configuration Injection](https://github.com/operable/cog/wiki/How-do-I-setup-command-execution-specific-configurations%3F) for more information on how to get this data for command execution. 
+Command may need some additional information that would not be shared on the "shared command line", but will have to be setup by an administrator, such as an OAuth key. See the section on [Dynamic Command Configuration](https://github.com/operable/cog/wiki/Dynamic-Command-Configuration) for more information on how to get this data for command execution. 
 
 # Bundles
 
@@ -49,9 +49,9 @@ Let's say that you've written some new chat commands for Cog. You  have one comm
 
 These commands are clearly related functionally; you probably won't use one without the other, after all. They also probably share a good bit of library and / or dependency code. It would be nice to have a way to package up these commands in a way that reflects this.
 
-Enter **bundles**, the packaging unit for commands. Bundles contain all the code for the commands within, including dependencies and library code. They also carry metadata about the commands, including documentation, details about the various options each command recognizes, configuration that affects how the commands behave in [execution pipelines](), and even formatting templates, which allow the results of commands to be presented in the best possible way for the chat system you use.
+Enter **bundles**, the packaging unit for commands. Bundles contain all the code for the commands within, including dependencies and library code. They also carry metadata about the commands, including documentation, details about the various options each command recognizes, configuration that affects how the commands behave in [execution pipelines](https://github.com/operable/cog/wiki/Command-Pipelines), and even formatting templates, which allow the results of commands to be presented in the best possible way for the chat system you use.
 
-This sounds interesting, right? Come see how simple it is to [build a bundle](https://github.com/operable/cog/wiki/How-can-I-make-a-bundle%3F). 
+This sounds interesting, right? Come see how simple it is to [build a bundle](https://github.com/operable/cog/wiki/Building-Command-Bundles). 
 
 ## Permissions and Rules
 
