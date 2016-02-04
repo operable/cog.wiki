@@ -30,7 +30,7 @@ TODO
 TODO
 
 ### Automated build from source install script
-[Download](https://raw.githubusercontent.com/operable/cog/master/scripts/setup.sh)
+[Download](https://raw.githubusercontent.com/operable/cog/master/scripts/setup.sh?token=AAA09gXe603xRFXH74F_flvjsEIosEZXks5WvKz8wA%3D%3D)
 
 ### Installing everything manually
 
