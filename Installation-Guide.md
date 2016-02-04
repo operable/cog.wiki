@@ -48,6 +48,7 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the
      --instance-ids $INSTANCE_ID \
      --query "Reservations[0].Instances[0].PublicDnsName" \
      --output text)
+   ```
 
 3. SSH into the new Cog instance with the `$PUBLIC_DNS_NAME` from the previous
    step.
