@@ -134,8 +134,9 @@ we need to setup Relay, the execution engine of Cog.
 
 3. Install the mist bundle.
 
-   To install a bundle, drop the `.cog` file in Relay's `pending/` directory
-   and restart Relay.
+   To install a bundle, drop the `.cog` file in Relay's `pending/` directory.
+   Relay will check this directory for new bundles every 10 seconds and install
+   them automatically.
 
    ```
    cp mist/mist.cog relay/pending/.
@@ -149,7 +150,7 @@ we need to setup Relay, the execution engine of Cog.
    Bundle file /relay/pending/mist.cog has been successfully deployed to /relay/bundles/mist
    ```
 
-   NOTE: If you see an error like the following:
+   If you see an error like the following:
 
    ```
    Install script /relay/bundles/mist/bin/install.sh exited with status 1: sudo: no tty present and no askpass program specified
@@ -161,8 +162,48 @@ we need to setup Relay, the execution engine of Cog.
    %admin  ALL=(ALL) NOPASSWD: ALL
    ```
 
+   For a more detailed description of how bundle installation works checkout
+   the docs on [[Managing Bundles|Managing-Bundles]].
+
+4. Give yourself permission to run mist commands.
+
+   We need to use `cogctl` to create permissions.
+
+   ```
+   ./cogctl permissions grant mist:view --user=vanstee
+   ```
+
+5. Give your AWS permissions to mist:
+
+   First we need to create a config file for the mist bundle.
+
+   ```
+   mkdir -p command_config/mist
+   ```
+
+   Create a file at `command_config/mist/config.json` that looks like this:
+
+   ```
+   {"AWS_ACCESS_KEY_ID": "ABCDEFGHIJKLMNOPQRST",
+    "AWS_SECRET_ACCESS_KEY": "U/nV0+l/Some0Obvious1Fake2Key3For4AWS5"}
+   ```
+
+   Then restart relay with the `COG_COMMAND_CONFIG_ROOT` env var set:
+
+   ```
+   COG_COMMAND_CONFIG_ROOT=command_config scripts/start.sh
+   ```
+
+   To learn more about command config read our page on [[Dynamic Command
+   Configuration|Dynamic-Command-Configuration]].
+
 4. Test our your new command by running this in your chat window:
 
    ```
    @cog mist:ec2-find --region us-east-1a
    ```
+
+Yay! Now you know all the basics of installing, configuring and running
+commands from bundles. To read more about what's going on behind the scenes and
+learn how to build your own commands and bundles, checkout our guide on
+[[Commands and Bundles|Commands-and-Bundles]].
