@@ -1,25 +1,21 @@
-**Installation**
+** Getting Started **
 
 * [[Installation Guide]]
-* [[Cog Dependencies]]
+* [[Building Command Bundles]]
 
-**Getting Started**
+** Learning More **
 
 * [[The Architecture of the Cog System]]
-* [[Command Pipelines]]
-* [[Commands and Bundles]]
-* [[Managing Bundles]]
 * [[A Tour Through Cog's Authorization System]]
-* [[How do I setup command execution specific configurations?]]
+* [[Managing Bundles]]
+* [[Commands and Bundles]]
+* [[Command Pipelines]]
+* [[Dynamic Command Configuration]]
 
 **Contributing**
 
 * [[Useful Issue Searches]]
 * [[Command Brainstorm]]
-
-**Developing Command Bundles**
-
-* [[Building Command Bundles]]
 
 **HTTP API**
 
