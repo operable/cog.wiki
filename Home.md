@@ -34,6 +34,7 @@ Lorem about the use of these
 
 ### QUICK RESPONSE: Alpha Users Slack Channel
 Here are the steps to get into the Operable Alpha Slack channel.
+**TBD**
 
 ### UX feedback
 Give us feedback, the good/bad/ugly. We want to know everything, so please keep notes (mental/paper/your-note-taking-app).   
