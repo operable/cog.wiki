@@ -38,7 +38,7 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the
      --instance-type t1.micro \
      --key-name my-key \
      --security-groups my-security-group \
-     --placement AvailabilityZone=us-east-1a \
+     --region us-east-1 \
      --query "Instances[0].InstanceId" \
      --output text)
    ```
