@@ -12,7 +12,7 @@ Powerful access control means you can collaborate around even the most sensitive
 
 We're currently in private alpha and will have a have a lot more to share in the coming weeks. We think you're going to be as excited about **Cog** as we are once you get a chance to try it.
 
-Keep up to date on all things Cog by following Operable on [Twitter]. Also, contact us at anytime via <info@operable.io>.
+Keep up to date on all things Cog by following Operable on [Twitter]. Also, contact us at anytime via <alpha@operable.io>.
 
 **Current version:** private alpha
 
