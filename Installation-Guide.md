@@ -244,12 +244,6 @@ So we've setup Cog and connected it to our chat room, but to run some commands w
     "AWS_SECRET_ACCESS_KEY": "U/nV0+l/Some0Obvious1Fake2Key3For4AWS5"}
    ```
 
-   Then restart relay with the `COG_COMMAND_CONFIG_ROOT` env var set:
-
-   ```
-   ~/relay> COG_COMMAND_CONFIG_ROOT=command_config scripts/start.sh
-   ```
-
    To learn more about command config read our page on [[Dynamic Command Configuration|Dynamic-Command-Configuration]].
 
 4. Test our your new command by running this in your chat window:
