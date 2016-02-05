@@ -36,14 +36,14 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the
 
    ```
    ~> INSTANCE_ID=$(aws ec2 run-instances \
-   >  --image-id ami-b3426bd9 \
-   >  --count 1 \
-   >  --instance-type t2.medium \
-   >  --key-name my-key \
-   >  --security-groups my-security-group \
-   >  --region us-east-1 \
-   >  --query "Instances[0].InstanceId" \
-   >  --output text)
+     --image-id ami-b3426bd9 \
+     --count 1 \
+     --instance-type t2.medium \
+     --key-name my-key \
+     --security-groups my-security-group \
+     --region us-east-1 \
+     --query "Instances[0].InstanceId" \
+     --output text)
    ```
 
 2. Query for and save the public dns name for the `$INSTANCE_ID` from the
@@ -51,9 +51,9 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the
 
    ```
    ~> PUBLIC_DNS_NAME=$(aws ec2 describe-instances \
-   >  --instance-ids $INSTANCE_ID \
-   >  --query "Reservations[0].Instances[0].PublicDnsName" \
-   >  --output text)
+     --instance-ids $INSTANCE_ID \
+     --query "Reservations[0].Instances[0].PublicDnsName" \
+     --output text)
    ```
 
 3. SSH into the new Cog instance with the `$PUBLIC_DNS_NAME` from the previous
@@ -139,18 +139,18 @@ who you are and run a command.
 
    ```
    ~/cogctl> ./cogctl users create \
-   >  --first-name "Patrick" \
-   >  --last-name "Van Stee" \
-   >  --email "patrick@operable.io" \
-   >  --username "vanstee" \
-   >  --password "ilikecats"
+     --first-name "Patrick" \
+     --last-name "Van Stee" \
+     --email "patrick@operable.io" \
+     --username "vanstee" \
+     --password "ilikecats"
    ```
 
    ```
    ~/cogctl> ./cogctl chat-handles create \
-   >  --user "vanstee" \
-   >  --chat-provider "Slack" \
-   >  --handle "vanslack"
+     --user "vanstee" \
+     --chat-provider "Slack" \
+     --handle "vanslack"
    ```
 
 #### Launch a Relay instance and install a bundle
