@@ -19,7 +19,7 @@ Cog installation consists of three main components:
 
 ## Configuration
 
-Cog is primarily configured with environment variables. There are a number of variables that can be set that you can find in `config/config.exs`. The variables below are required and must be set in order for Cog to operate correctly. All of our instructions assume that these are set in the shell where the commands are being run.
+Cog is primarily configured with environment variables. The variables below are required and must be set in order for Cog to operate correctly. There are a number of variables that can be set that you can find in `config/config.exs`, but these can usually be left with the defaults. All of our instructions assume that these are set in the shell where the commands are being run.
 
 * `DATABASE_URL`: Points to the Postgres database you plan to use with Cog. Example: `ecto://user:password@host/database_name`
 * `SLACK_API_TOKEN`: The API token that Cog should use when communicating with Slack. Additional directions for creating this token are included below.
