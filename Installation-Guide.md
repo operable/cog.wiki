@@ -75,7 +75,7 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the [A
 4. Now that you have Cog running, skip ahead to
    [creating a user for yourself](https://github.com/operable/cog/wiki/Installation-Guide#tell-the-bot-to-listen-to-you)
    and
-   [installing a bundle](https://github.com/operable/cog/wiki/Installation-Guide#launch-a-relay-instance-and-install-a-bundle).
+   [installing a bundle](https://github.com/operable/cog/wiki/Installation-Guide#launch-a-relay-instance-and-install-a-bundle). If you haven't already setup Slack access, you can find [instructions below](https://github.com/operable/cog/wiki/Installation-Guide#connect-the-bot-to-your-chat-room).
 
 ### Docker Containers
 
