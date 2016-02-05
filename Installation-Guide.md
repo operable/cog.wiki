@@ -82,14 +82,14 @@ TODO
 1. Pull down the cog repo:
 
    ```
-   git clone git@github.com:operable/cog.git
-   cd cog
+   ~> git clone git@github.com:operable/cog.git
+   ~> cd cog
    ```
 
 2. Download the deps and get the database setup:
 
    ```
-   make setup
+   ~/cog> make setup
    ```
 
 If you're seeing an error about dirty schedulers, you'll have to recompile
@@ -108,7 +108,7 @@ erlang with the `--with-dirty-schedulers` flag.
 2. Run the bot with the new token you just created:
 
    ```
-   SLACK_API_TOKEN=xoxb-20147516691-OP7YOHgoc3D7PXEjyNHLB2p7 make
+   ~/cog> SLACK_API_TOKEN=xoxb-20147516691-OP7YOHgoc3D7PXEjyNHLB2p7 make
    ```
 
    The bot should show up as a member but they wont be present in any rooms
@@ -123,34 +123,34 @@ who you are and run a command.
 1. Pull down and build `cogctl`.
 
    ```
-   git clone git@github.com:operable/cogctl.git
-   cd cogctl
-   mix deps.get
-   mix escript
+   ~> git clone git@github.com:operable/cogctl.git
+   ~> cd cogctl
+   ~/cogctl> mix deps.get
+   ~/cogctl> mix escript
    ```
 
-2. Create all the base permissions and an admin user:
+2. Create all the base permissions and an admin user (Note: An instance of Cog must be running for cogctl commands to work):
 
    ```
-   ./cogctl bootstrap
+   ~/cogctl> ./cogctl bootstrap
    ```
 
 3. Create a user and a chat handle for yourself:
 
    ```
-   ./cogctl users create \
-     --first-name "Patrick" \
-     --last-name "Van Stee" \
-     --email "patrick@operable.io" \
-     --username "vanstee" \
-     --password "ilikecats"
+   ~/cogctl> ./cogctl users create \
+   >  --first-name "Patrick" \
+   >  --last-name "Van Stee" \
+   >  --email "patrick@operable.io" \
+   >  --username "vanstee" \
+   >  --password "ilikecats"
    ```
 
    ```
-   ./cogctl chat-handles create \
-     --user "vanstee" \
-     --chat-provider "Slack" \
-     --handle "vanslack"
+   ~/cogctl> ./cogctl chat-handles create \
+   >  --user "vanstee" \
+   >  --chat-provider "Slack" \
+   >  --handle "vanslack"
    ```
 
 #### Launch a Relay instance and install a bundle
@@ -161,18 +161,18 @@ we need to setup Relay, the execution engine of Cog.
 1. Pull down and build relay.
 
    ```
-   git clone git@github.com:operable/relay.git
-   cd relay
-   mix deps.get
-   scripts/start.sh
+   ~> git clone git@github.com:operable/relay.git
+   ~> cd relay
+   ~/relay> mix deps.get
+   ~/relay> scripts/start.sh
    ```
 
 2. Bundle up the mist bundle (AWS related commands)
 
    ```
-   git clone git@github.com:operable/mist.git
-   cd mist
-   make
+   ~> git clone git@github.com:operable/mist.git
+   ~> cd mist
+   ~/mist> make
    ```
 
 3. Install the mist bundle.
@@ -182,9 +182,9 @@ we need to setup Relay, the execution engine of Cog.
    them automatically.
 
    ```
-   cp mist/mist.cog relay/pending/.
-   cd relay
-   scripts/start.sh
+   ~> cp mist/mist.cog relay/pending/.
+   ~> cd relay
+   ~/relay> scripts/start.sh
    ```
 
    You should see the following in Relay's logs:
@@ -213,7 +213,7 @@ we need to setup Relay, the execution engine of Cog.
    We need to use `cogctl` to create permissions.
 
    ```
-   ./cogctl permissions grant mist:view --user=vanstee
+   ~/cogctl> ./cogctl permissions grant mist:view --user=vanstee
    ```
 
 5. Give your AWS permissions to mist:
@@ -221,7 +221,7 @@ we need to setup Relay, the execution engine of Cog.
    First we need to create a config file for the mist bundle.
 
    ```
-   mkdir -p relay/command_config/mist
+   ~> mkdir -p relay/command_config/mist
    ```
 
    Create a file at `command_config/mist/config.json` that looks like this:
@@ -234,7 +234,7 @@ we need to setup Relay, the execution engine of Cog.
    Then restart relay with the `COG_COMMAND_CONFIG_ROOT` env var set:
 
    ```
-   COG_COMMAND_CONFIG_ROOT=command_config scripts/start.sh
+   ~/relay> COG_COMMAND_CONFIG_ROOT=command_config scripts/start.sh
    ```
 
    To learn more about command config read our page on [[Dynamic Command Configuration|Dynamic-Command-Configuration]].
