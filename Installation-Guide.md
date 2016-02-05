@@ -35,32 +35,32 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the
    **We currently only support instances with more than one logical processor for Erlang's SMP support.**
 
    ```
-   INSTANCE_ID=$(aws ec2 run-instances \
-     --image-id ami-b3426bd9 \
-     --count 1 \
-     --instance-type t2.medium \
-     --key-name my-key \
-     --security-groups my-security-group \
-     --region us-east-1 \
-     --query "Instances[0].InstanceId" \
-     --output text)
+   ~> INSTANCE_ID=$(aws ec2 run-instances \
+   >  --image-id ami-b3426bd9 \
+   >  --count 1 \
+   >  --instance-type t2.medium \
+   >  --key-name my-key \
+   >  --security-groups my-security-group \
+   >  --region us-east-1 \
+   >  --query "Instances[0].InstanceId" \
+   >  --output text)
    ```
 
 2. Query for and save the public dns name for the `$INSTANCE_ID` from the
    previous step.
 
    ```
-   PUBLIC_DNS_NAME=$(aws ec2 describe-instances \
-     --instance-ids $INSTANCE_ID \
-     --query "Reservations[0].Instances[0].PublicDnsName" \
-     --output text)
+   ~> PUBLIC_DNS_NAME=$(aws ec2 describe-instances \
+   >  --instance-ids $INSTANCE_ID \
+   >  --query "Reservations[0].Instances[0].PublicDnsName" \
+   >  --output text)
    ```
 
 3. SSH into the new Cog instance with the `$PUBLIC_DNS_NAME` from the previous
    step.
 
    ```
-   ssh admin@$PUBLIC_DNS_NAME
+   ~> ssh admin@$PUBLIC_DNS_NAME
    ```
 
 4. Now that you have Cog running, skip ahead to
