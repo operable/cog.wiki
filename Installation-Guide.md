@@ -31,11 +31,14 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the
    To get access to this AMI (ami-b3426bd9), please contact @imbriaco in the
    [\#alpha](https://operable.slack.com/messages/alpha/) channel of our Slack team.
 
+
+   **We currently only support instances with more than one logical processor for Erlang's SMP support.**
+
    ```
    INSTANCE_ID=$(aws ec2 run-instances \
      --image-id ami-b3426bd9 \
      --count 1 \
-     --instance-type t2.micro \
+     --instance-type t2.medium \
      --key-name my-key \
      --security-groups my-security-group \
      --region us-east-1 \
