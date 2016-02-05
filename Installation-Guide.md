@@ -17,22 +17,26 @@ Cog installation consists of three main components:
   * libsodium 1.0.8
 * Postgres 9.4 or later. While earlier versions of Postgres may work, all of our development and testing is currently against 9.4 and 9.5.
 
+## Configuration
+
+Cog is primarily configured with environment variables. There are a number of variables that can be set that you can find in `config/config.exs`. The variables below are required and must be set in order for Cog to operate correctly. All of our instructions assume that these are set in the shell where the commands are being run.
+
+* `DATABASE_URL`: Points to the Postgres database you plan to use with Cog. Example: `ecto://user:password@host/database_name`
+* `SLACK_API_TOKEN`: The API token that Cog should use when communicating with Slack. Additional directions for creating this token are included below.
+* `ERL_FLAGS="-smp enable"`: If you are running Cog on a server with a single core, you'll need to force Erlang to run in SMP mode in order for some of the features we rely on to work correctly. Setting this environment variable does that.
+
 ## Getting up and running
 
 We have a few recommended ways to get up and running with your own Cog instance.
 
-### Installing on EC2 with an AMI
+### EC2 AMI
 
-We have everything you need to run Cog packaged up as an AMI. You'll need the
-[AWS Command Line Interface](https://aws.amazon.com/cli/) installed.
+We have everything you need to run Cog packaged up as an AMI. You'll need the [AWS Command Line Interface](https://aws.amazon.com/cli/) installed. 
 
 1. Boot a new EC2 instance and save the instance id:
 
    To get access to this AMI (ami-b3426bd9), please contact @imbriaco in the
    [\#alpha](https://operable.slack.com/messages/alpha/) channel of our Slack team.
-
-
-   **We currently only support instances with more than one logical processor for Erlang's SMP support.**
 
    ```
    ~> INSTANCE_ID=$(aws ec2 run-instances \
@@ -63,19 +67,25 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the
    ~> ssh admin@$PUBLIC_DNS_NAME
    ```
 
+   **Notes:** 
+   
+   * If you're using this AMI, you should always use the `operable` user for running, configuring, and managing cog. You can become the operable user by running `sudo su - operable`.
+   * We've saved a default set of configuration to `~operable/cog.vars` including the database credentials for the Postgres database that we configured within the instance. All of our remaining instructions assume that these variables are set in the shell where you run the commands. You can load them by running `source ~/cog.vars` as the operable user.
+
 4. Now that you have Cog running, skip ahead to
    [creating a user for yourself](https://github.com/operable/cog/wiki/Installation-Guide#tell-the-bot-to-listen-to-you)
    and
    [installing a bundle](https://github.com/operable/cog/wiki/Installation-Guide#launch-a-relay-instance-and-install-a-bundle).
 
-### Installing with Docker
+### Docker Containers
 
-TODO
+Coming soon. Note, the Docker configuration in the repositories is very much a work in progress and is unlikely to work without modification. We'll let you know when these are available.
 
-### Automated build from source install script
-[Download](https://raw.githubusercontent.com/operable/cog/master/scripts/setup.sh?token=AAA09gXe603xRFXH74F_flvjsEIosEZXks5WvKz8wA%3D%3D)
+### Scripted Installation
 
-### Installing everything manually
+We've built a script that can help you verify dependencies and configure Cog on your own server. It's avaialble in the Cog repository as [scripts/setup.sh](https://github.com/operable/cog/blob/master/scripts/setup.sh).
+
+### Manual Installation
 
 #### Double check that you have all the System Requirements above.
 
@@ -129,6 +139,8 @@ who you are and run a command.
    ~/cogctl> mix escript
    ```
 
+   The remaining instructions assume you're running Cog using the default ports and that `cogctl` is running on the same server as Cog. If that's not the case, you can check `cogctl --help` to learn how to manage an external Cog server.
+
 2. Create all the base permissions and an admin user (Note: An instance of Cog must be running for cogctl commands to work):
 
    ```
@@ -155,8 +167,7 @@ who you are and run a command.
 
 #### Launch a Relay instance and install a bundle
 
-So we've setup Cog and connected it to our chat room, but to run some commands
-we need to setup Relay, the execution engine of Cog.
+So we've setup Cog and connected it to our chat room, but to run some commands we need to setup Relay, the execution engine of Cog. These steps assume Cog is running on the same host as Relay with the defaultu ports configured. If that's not the case, you should set the `COG_MQTT_HOST` (and potentially  `COG_MQTT_PORT`) environment variables to tell Relay where Cog is running.
 
 1. Pull down and build relay.
 
@@ -167,7 +178,7 @@ we need to setup Relay, the execution engine of Cog.
    ~/relay> scripts/start.sh
    ```
 
-2. Bundle up the mist bundle (AWS related commands)
+2. Build the mist bundle (AWS related commands)
 
    ```
    ~> git clone git@github.com:operable/mist.git
