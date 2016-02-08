@@ -1,7 +1,7 @@
 # <img src="https://raw.githubusercontent.com/operable/corp-site/master/images/operablelogo.png?token=ABgu-TqnhbCey3Ta_5xuSLuGr0cC1hZVks5WvN9TwA%3D%3D" alt="Operable Logo" title="Operable" />
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/operable/corp-site/master/images/Cog_02.jpg?token=ABgu-eE4bh0r_s0GCG96ypzeJPCzv1zOks5WvMyawA%3D%3D"
+<img src="https://raw.githubusercontent.com/operable/corp-site/eb221aad020812ddfdb786bd1a3e4e7b7a266e12/images/Cog_03.png?token=ABgu-crgNUYTSdNFH4bJ81dxFJgjdDduks5WuLnOwA%3D%3D"
  alt="Cog Logo" style="display: block; margin-left: auto; margin-right: auto" title="Cog" height="400"/>
 </div>
 
