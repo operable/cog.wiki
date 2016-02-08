@@ -4,7 +4,7 @@ This document details how to install bundles, how to enable and disable them, an
 
 ## TL;DR
 Installing a new command is very simple. We'll discuss the details in a bit, but for the impatient among you, here are the instructions.
-> To install a bundle, place the bundle file inside a Relay's `pending` directory
+> To install a bundle, place the bundle file inside a Relay's `data/pending` directory
 
 Seriously; that's it.
 
@@ -20,18 +20,18 @@ It should be noted that any commands that are guarded by authorization rules (i.
 
 Non-enforcing commands, however, are immediately available for use once a bundle is installed.
 
-As mentioned above, installation requires placing a bundle file into Relay's `pending` directory. There are actually a handful of directories that Relay uses to manage its bundles, of which `pending` is just one, and it's useful to become acquainted with them. By default, these directories are located within the Relay project directory, but can be customized via configuration changes. The discussion that follows will speak in terms of the defaults.
+As mentioned above, installation requires placing a bundle file into Relay's `data/pending` directory. There are actually a handful of directories that Relay uses to manage its bundles, of which `data/pending` is just one, and it's useful to become acquainted with them. By default, these directories are located within the Relay project directory, but can be customized via configuration changes. The discussion that follows will speak in terms of the defaults.
 
-* `pending`
+* `data/pending`
   Relay checks the contents of this directory periodically and installs any new bundle files that it finds. If you want to install a bundle, simply place the bundle file (a `.cog` file for a standard bundle, or a `.json` file for a simple bundle) in this directory and within a few seconds (this period is configurable as well), Relay will install it!
 
-* `bundles`
+* `data/bundles`
   Bundles in this directory are active bundles that have been successfully installed and are actively being served. In the case of standard `.cog` bundles, the decompressed archive are stored here.
 
-  If you want to install a bundle, **do not** place it in `bundles` yourself. It will not be recognized by Relay! Place it into `pending` and allow Relay to process it appropriately.
+  If you want to install a bundle, **do not** place it in `data/bundles` yourself. It will not be recognized by Relay! Place it into `data/pending` and allow Relay to process it appropriately.
 
-* `failed`
-  If the installation of a bundle failed for whatever reason, every attempt is made to "roll back" the installation completely. Failing bundles are moved into the `failed` directory for further triage by operators.
+* `data/failed`
+  If the installation of a bundle failed for whatever reason, every attempt is made to "roll back" the installation completely. Failing bundles are moved into the `data/failed` directory for further triage by operators.
 
 # Enabling and Disabling Bundles
 
@@ -95,7 +95,7 @@ In the future, we plan to offer a centralized, single-operation way to achieve t
 
 # Detailed Details
 
-Just for completeness, be aware that you can safely delete a bundle from any (or all) _Relays_ without first disabling the bundle centrally. In fact, deleting a bundle from a Relay is functionally identical to a network partition occurring between that Relay and the bot (at least as far as that one bundle is concerned; in the case of a real partition, Cog considers _all_ bundles served by the now-disconnected Relay to be unavailable). Taking it one step further, deleting the bundle from all _Relays_ is identical to disabling that bundle centrally. All metadata is retained in Cog's database, and the bundle can effectively be re-enabled by dropping it into the `pending` directory of one or more Relays.
+Just for completeness, be aware that you can safely delete a bundle from any (or all) _Relays_ without first disabling the bundle centrally. In fact, deleting a bundle from a Relay is functionally identical to a network partition occurring between that Relay and the bot (at least as far as that one bundle is concerned; in the case of a real partition, Cog considers _all_ bundles served by the now-disconnected Relay to be unavailable). Taking it one step further, deleting the bundle from all _Relays_ is identical to disabling that bundle centrally. All metadata is retained in Cog's database, and the bundle can effectively be re-enabled by dropping it into the `data/pending` directory of one or more Relays.
 
 One more detail; when you formally disable or enable a bundle, that state is recorded in Cog's database. This means that if you were to disable a bundle, delete it from all Relays, and then re-install it on the Relays, _without first deleting the metadata from Cog_, it would _still_ be disabled. 
 

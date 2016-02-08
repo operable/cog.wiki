@@ -190,12 +190,12 @@ So we've setup Cog and connected it to our chat room, but to run some commands w
 
 3. Install the mist bundle.
 
-   To install a bundle, drop the `.cog` file in Relay's `pending/` directory.
+   To install a bundle, drop the `.cog` file in Relay's `data/pending/` directory.
    Relay will check this directory for new bundles every 10 seconds and install
    them automatically.
 
    ```
-   ~> cp mist/mist.cog relay/pending/.
+   ~> cp mist/mist.cog relay/data/pending/.
    ~> cd relay
    ~/relay> scripts/start.sh
    ```
@@ -203,13 +203,13 @@ So we've setup Cog and connected it to our chat room, but to run some commands w
    You should see the following in Relay's logs:
 
    ```
-   Bundle file relay/pending/mist.cog has been successfully deployed to relay/bundles/mist
+   Bundle file relay/data/pending/mist.cog has been successfully deployed to relay/data/bundles/mist
    ```
 
    If you see an error like the following:
 
    ```
-   Install script relay/bundles/mist/bin/install.sh exited with status 1: sudo: no tty present and no askpass program specified
+   Install script relay/data/bundles/mist/bin/install.sh exited with status 1: sudo: no tty present and no askpass program specified
    ```
 
    Run `sudo visudo` and include the following before exiting:
