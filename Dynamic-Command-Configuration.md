@@ -2,7 +2,7 @@ Some commands need specific tokens, secrets or basic configuration settings for 
 
 ## Environment Variable `$RELAY_DATA_DIR`
 
-First, you will need to set the `$RELAY_DATA_DIR` environment variable. This variable should be set to any location on your Relay server where you can keep your command configuration files. Relay uses this variable to determine where to look in order to find potential command execution configurations. Keep in mind that these configuration files will possibly contain passwords and other potentially sensitive information. If the environment variable is not set, the default location of configuration files will be stores at `/path/to/relay/command_config`.
+First, you will need to set the `$RELAY_DATA_DIR` environment variable. This variable should be set to any location on your Relay server where you can keep your command configuration files. Relay uses this variable to determine where to look in order to find potential command execution configurations. Keep in mind that these configuration files will possibly contain passwords and other potentially sensitive information. If the environment variable is not set, the default location of configuration files will be stored at `/path/to/relay/data/command_config`.
 
 ## Directory Structure
 
