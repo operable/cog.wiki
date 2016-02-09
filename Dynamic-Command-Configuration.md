@@ -2,11 +2,17 @@ Some commands need specific tokens, secrets or basic configuration settings for 
 
 ## Environment Variable `$RELAY_DATA_DIR`
 
-First, you will need to set the `$RELAY_DATA_DIR` environment variable. This variable should be set to any location on your Relay server where you can keep your command configuration files. Relay uses this variable to determine where to look in order to find potential command execution configurations. Keep in mind that these configuration files will possibly contain passwords and other potentially sensitive information. If the environment variable is not set, the default location of configuration files will be stored at `/path/to/relay/data/command_config`.
+First, you will need to set the `$RELAY_DATA_DIR` environment variable. This variable should be set to any location on your Relay server where you can keep your command configuration files. Relay uses this variable to determine where to look in order to find data for Relay's use. This directory will contain the following directories:
+* `bundles` - location where bundles are placed after successful installation
+* `carrier_credentials`
+* `command_configs` - location of potential command execution configurations
+* `failed` - location where failed bundles are placed
+* `pending` - location where bundles are placed when installing them inside Relay
 
-## Directory Structure
 
-The directory structure for `$RELAY_DATA_DIR`, should be setup such that you can add directory names that are the equivalent to the names of any bundles that you have installed that require a command configuration file. In this directory, place a `config.json` file containing all key-value pairs of the necessary information needed for execution. The directory and `config.json` file are only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit the entire structure.
+## Directory Structure of Command Configuration
+
+The directory structure for `$RELAY_DATA_DIR/command_configs`, should be setup such that you can add directory names that are the equivalent to the names of any bundles that you have installed that require a command configuration file. In this directory, place a `config.json` file containing all key-value pairs of the necessary information needed for execution. The directory and `config.json` file are only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit the entire structure.
 
 For example, for a hypothetical `github` bundle, you will have a `github` directory under the `$RELAY_DATA_DIR` directory. Remember, there's no need for the bundle directory or file if there is no need for any command execution configuration. Notice how there is no `operable` directory listed in this example.
 ```
@@ -18,6 +24,8 @@ my_command_config_dir
 ```
 
 When setting permissions on the directory and files, please be sure the permissions are set such that the configuration files are readable by the user executing Cog's Relay servers.
+
+Keep in mind that these configuration files will possibly contain passwords and other potentially sensitive information. If the environment variable is not set, the default location of configuration files will be stored at `/path/to/relay/data/command_config`.
 
 ## Contents
 
