@@ -1,3 +1,7 @@
+### So You Want To Write A Command?
+
+* [Help Wanted](https://github.com/operable/cog/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Acommands+label%3A%22help+wanted%22)
+
 ### Milestones
 
 * [Alpha 1](https://github.com/operable/cog/milestones/Alpha%201)
