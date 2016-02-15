@@ -85,7 +85,7 @@ Coming soon. Note, the Docker configuration in the repositories is very much a w
 
 ### Scripted Installation
 
-We've built a script that can help you verify dependencies and configure Cog on your own server. It's avaialble in the Cog repository as [scripts/setup.sh](https://github.com/operable/cog/blob/master/scripts/setup.sh).
+We've built a script that can help you verify dependencies and configure Cog on your own server. It's available in the Cog repository as [scripts/setup.sh](https://github.com/operable/cog/blob/master/scripts/setup.sh). If you download the raw version of the script to your machine and execute it, it will verify that you have the necessary dependencies installed, clone the cog-related repositories from GitHub, and build them for you.
 
 ### Manual Installation
 
