@@ -37,12 +37,12 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the [A
 
 1. Boot a new EC2 instance and save the instance id:
 
-   To get access to this AMI (ami-b3426bd9), please contact @imbriaco in the
+   To get access to this AMI (ami-02675168), please contact @imbriaco in the
    [\#alpha](https://operable.slack.com/messages/alpha/) channel of our Slack team.
 
    ```
    ~> INSTANCE_ID=$(aws ec2 run-instances \
-     --image-id ami-b3426bd9 \
+     --image-id ami-02675168 \
      --count 1 \
      --instance-type t2.medium \
      --key-name my-key \
