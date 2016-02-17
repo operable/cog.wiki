@@ -187,7 +187,7 @@ So we've setup Cog and connected it to our chat room, but to run some commands w
    ~> git clone git@github.com:operable/relay.git
    ~> cd relay
    ~/relay> mix deps.get
-   ~/relay> scripts/start.sh
+   ~/relay> scripts/relay start
    ```
 
 2. Build the mist bundle (AWS related commands)
