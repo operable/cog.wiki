@@ -46,6 +46,10 @@ The examples below use the AMI ID for the us-east-1 region.
    To get access to this AMI (ami-02675168), please contact @imbriaco in the
    [\#alpha](https://operable.slack.com/messages/alpha/) channel of our Slack team.
 
+   The arguments to `run-instances` in the example below assume a very simple 
+   configuration where you are launching Cog in a public subnet. If your environment 
+   is different you will need to adjust the arguments accordingly.
+
    ```
    ~> INSTANCE_ID=$(aws ec2 run-instances \
      --image-id ami-02675168 \
