@@ -37,7 +37,7 @@ We have everything you need to run Cog packaged up as an AMI. You'll need the [A
 
 * us-east-1: `ami-02675168`
 * us-west-1: `ami-8db7c6ed`
-* us-east-2: `ami-d1fa19b1`
+* us-west-2: `ami-d1fa19b1`
 
 The examples below use the AMI ID for the us-east-1 region. 
 
