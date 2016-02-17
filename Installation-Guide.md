@@ -33,7 +33,13 @@ We have a few recommended ways to get up and running with your own Cog instance.
 
 ### EC2 AMI
 
-We have everything you need to run Cog packaged up as an AMI. You'll need the [AWS Command Line Interface](https://aws.amazon.com/cli/) installed. 
+We have everything you need to run Cog packaged up as an AMI. You'll need the [AWS Command Line Interface](https://aws.amazon.com/cli/) installed. The current AMIs that are available are:
+
+* us-east-1: `ami-02675168`
+* us-west-1: `ami-8db7c6ed`
+* us-east-2: `ami-d1fa19b1`
+
+The examples below use the AMI ID for the us-east-1 region. 
 
 1. Boot a new EC2 instance and save the instance id:
 
