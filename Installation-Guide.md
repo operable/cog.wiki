@@ -207,7 +207,7 @@ So we've setup Cog and connected it to our chat room, but to run some commands w
    ```
    ~> cp mist/mist.cog relay/data/pending/.
    ~> cd relay
-   ~/relay> scripts/start.sh
+   ~/relay> scripts/relay start
    ```
 
    You should see the following in Relay's logs:
