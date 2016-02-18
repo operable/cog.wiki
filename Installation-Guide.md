@@ -204,6 +204,9 @@ So we've setup Cog and connected it to our chat room, but to run some commands w
    Relay will check this directory for new bundles every 10 seconds and install
    them automatically.
 
+   Mist requires Python and the pip package manager to be installed in order to
+   run.
+
    ```
    ~> cp mist/mist.cog relay/data/pending/.
    ~> cd relay
