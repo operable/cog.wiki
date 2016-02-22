@@ -35,7 +35,7 @@ We have a few recommended ways to get up and running with your own Cog instance.
 
 ### EC2 AMI
 
-** THESE ARE OUT OF DATE AND WON'T WORK WITH COG V0.2. EXPECT NEW AMIS BY 2016-02-23 **
+**THESE ARE OUT OF DATE AND WON'T WORK WITH COG V0.2. EXPECT NEW AMIS BY 2016-02-23**
 
 We have everything you need to run Cog packaged up as an AMI. You'll need the [AWS Command Line Interface](https://aws.amazon.com/cli/) installed. The current AMIs that are available are:
 
