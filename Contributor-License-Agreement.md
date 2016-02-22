@@ -29,12 +29,9 @@ Subject to the terms and conditions of this Agreement, You hereby grant to Opera
 ---
 
 * Name: ____________________________________
-
 * GitHub Username: _________________________
-
 * Email: ___________________________________
-
 * Company: _________________________________
-
-
 * Signature: _______________________________
+
+---
