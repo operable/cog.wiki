@@ -215,7 +215,7 @@ So we've setup Cog and connected it to our chat room, but to run some commands w
    ~/relay> scripts/relay start
    ```
 
-   You should see the following in Relay's logs:
+   You should see the following in Relay's logs, which will be found in `data/relay.log` by default:
 
    ```
    Bundle file relay/data/pending/mist.cog has been successfully deployed to relay/data/bundles/mist
