@@ -14,25 +14,24 @@ We're currently in private alpha and will have a have a lot more to share in the
 
 Keep up to date on all things Cog by following Operable on [Twitter]. Also, contact us at anytime via <alpha@operable.io>.
 
-**Current version:** private alpha
+**Current version:** V0.2 - Public Alpha
 
-## Alpha users, welcome!
+## Welcome!
+
 Let's get you started. Here are a few things you will need to do first.
 
-1. **Sign into the Operable Slack Channel.** If you have not already been invited, send <mark@operable.io> an email with your personal email and name that you want to use in Slack. We will invite ASAP.
-1. Don't skip the first step, we want to help you through step #3 if you need it. This also allows us to gather real time feedback and improve Cog quickly.
+1. Join our [Cog Public Chat](http://slack.operable.io/) to chat with the Operable team and the Cog community. This is the best place to get realtime help.
 1. Head over to the [[Installation Guide]] and start installing Cog. Have questions, ask us!
 1. Once installed, make Cog do something. Read up on [[Commands and Bundles]]
 1. Do you want to expand Cog's command capabilities? Easy, start [[Building Command Bundles]].
 
 ## Communication
-Let's set expectations. If you have a question, concern, idea, helpful hint, or want to tell us that you are hungry, we are listening. In order to build off of this private alpha we ask that you be as candid with us as possible. You can't hurt our feelings...too much. So that we can communicate as easily as possible we have several channels that you can use at anytime.
+Let's set expectations. If you have a question, concern, idea, helpful hint, or want to tell us that you are hungry, we are listening. Please be as candid with us as possible. You can't hurt our feelings...too much. So that we can communicate as easily as possible we have several channels that you can use at anytime.
 
 ### GitHub Issues
 If you find an issue, please write it up as a [GitHub Issue]
 
-### Slack Channel
-If you are not in the Operable Alpha Slack channel, send Mark Imbriaco <mark@operable.io> a note with your name and preferred Slack invite email address.
+### [Cog Public Chat](http://slack.operable.io/)
 
 ## User experience feedback
 Much like communication states above, we want to know how your experience is going. Give us feedback, the good/bad/ugly. We want to know everything, so please keep notes (mental/paper/your-favorite-note-taking-app).   
