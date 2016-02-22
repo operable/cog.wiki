@@ -35,20 +35,15 @@ We have a few recommended ways to get up and running with your own Cog instance.
 
 ### EC2 AMI
 
-**THESE ARE OUT OF DATE AND WON'T WORK WITH COG V0.2. EXPECT NEW AMIS BY 2016-02-23**
-
 We have everything you need to run Cog packaged up as an AMI. You'll need the [AWS Command Line Interface](https://aws.amazon.com/cli/) installed. The current AMIs that are available are:
 
-* us-east-1: `ami-02675168`
-* us-west-1: `ami-8db7c6ed`
-* us-west-2: `ami-d1fa19b1`
+* us-east-1: `ami-29c3f043`
+* us-west-1: `ami-6f31410f`
+* us-west-2: `ami-12cb2972`
 
 The examples below use the AMI ID for the us-east-1 region. 
 
 1. Boot a new EC2 instance and save the instance id:
-
-   To get access to this AMI (ami-02675168), please contact @imbriaco in the
-   [\#alpha](https://operable.slack.com/messages/alpha/) channel of our Slack team.
 
    The arguments to `run-instances` in the example below assume a very simple 
    configuration where you are launching Cog in a public subnet. If your environment 
