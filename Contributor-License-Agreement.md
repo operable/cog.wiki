@@ -1,3 +1,10 @@
+We are currently working on an automated solution for collecting CLA submissions. In the mean time, you can fill out the information at the end of this page, sign, and email it back to us at [info@operable.io](mailto:info@operable.io). We're sorry for the inconvenience -- we expect to improve this process significantly over the next few days.
+
+Note: For the "Company" field at the bottom of the page, if you're submitting this for yourself individually please enter "Self". If you're submitting it on behalf of an entity that you are authorized to enter into this agreement, please enter the name of the entity. 
+
+Thanks!
+
+---
 Operable, Inc.<br>
 Contributor License Agreement ("Agreement") V1.0
 
@@ -29,9 +36,14 @@ Subject to the terms and conditions of this Agreement, You hereby grant to Opera
 ---
 
 * Name: ____________________________________
+ 
 * GitHub Username: _________________________
+
 * Email: ___________________________________
+
 * Company: _________________________________
+
+
 * Signature: _______________________________
 
 ---
