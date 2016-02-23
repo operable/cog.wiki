@@ -10,9 +10,7 @@
 
 Powerful access control means you can collaborate around even the most sensitive tasks with confidence. A focus on extensibility and adaptability means that you can respond quickly to the unexpected, without your team losing visibility.
 
-We're currently in private alpha and will have a have a lot more to share in the coming weeks. We think you're going to be as excited about **Cog** as we are once you get a chance to try it.
-
-Keep up to date on all things Cog by following Operable on [Twitter]. Also, contact us at anytime via <alpha@operable.io>.
+Keep up to date on all things Cog by following Operable on [Twitter]. Also, contact us at anytime via <info@operable.io>.
 
 **Current version:** V0.2 - Public Alpha
 
