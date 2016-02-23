@@ -1,8 +1,10 @@
-# <img src="https://operable.github.io/images/operablelogo.png" alt="Operable Logo" title="Operable" />
+# <div align="center"> 
+<img src="https://operable.github.io/images/operablelogo.png" alt="Operable Logo" style="display: block; margin-left: auto; margin-right: auto" title="Operable" />
+</div>
 
 <div align="center">
-<img src="https://operable.github.io/images/Cog_02.jpg"
- alt="Cog Logo" style="display: block; margin-left: auto; margin-right: auto" title="Cog" height="400"/>
+<img src="https://operable.github.io/images/CogLanded.jpg"
+ alt="Cog Logo" style="display: block; margin-left: auto; margin-right: auto" title="Cog"/>
 </div>
 
 ### Introducing Cog
