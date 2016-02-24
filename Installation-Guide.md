@@ -178,7 +178,7 @@ who you are and run a command.
 
 #### Launch a Relay instance and install a bundle
 
-So we've setup Cog and connected it to our chat room, but to run some commands we need to setup Relay, the execution engine of Cog. These steps assume Cog is running on the same host as Relay with the defaultu ports configured. If that's not the case, you should set the `COG_MQTT_HOST` (and potentially  `COG_MQTT_PORT`) environment variables to tell Relay where Cog is running.
+So we've setup Cog and connected it to our chat room, but to run some commands we need to setup Relay, the execution engine of Cog. These steps assume Cog is running on the same host as Relay with the default ports configured. If that's not the case, you should set the `COG_MQTT_HOST` (and potentially  `COG_MQTT_PORT`) environment variables to tell Relay where Cog is running.
 
 1. Pull down and build relay.
 
