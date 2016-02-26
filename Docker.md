@@ -16,7 +16,8 @@ First, set a few environment variables and launch the containers.
 * `TAG` - Set a tag to be fetched for the cog and relay instances. 
 
 ```
-$ export SLACK_API_TOKEN="..." POSTGRES_USER="..." POSTGRES_PASSWORD="..." TAG="..."
+$ export SLACK_API_TOKEN="..." POSTGRES_USER="..." \
+         POSTGRES_PASSWORD="..." TAG="..."
 $ docker-compose up
 ```
 
@@ -26,7 +27,9 @@ Next, you can use `cogctl` to configure your isntallation.
  $ docker exec $(docker-compose ps -q cog) /home/operable/cogctl/cogctl bootstrap
 Bootstrapped
 
- $ docker exec $(docker-compose ps -q cog) /home/operable/cogctl/cogctl users create --username imbriaco --first-name Mark --last-name Imbriaco --email mark@operable.io --password mypass
+$ docker exec $(docker-compose ps -q cog) \
+    /home/operable/cogctl/cogctl users create \
+      --username imbriaco --first-name Mark --last-name Imbriaco --email mark@operable.io --password mypass
 Created imbriaco
 
 ID          ff352c07-b701-4b81-a3a3-de8841cba23b
@@ -35,7 +38,9 @@ First Name  Mark
 Last Name   Imbriaco
 Email       mark@operable.io
 
- $ docker exec $(docker-compose ps -q cog) /home/operable/cogctl/cogctl chat-handles create --user imbriaco --chat-provider slack --handle imbriaco
+$ docker exec $(docker-compose ps -q cog) \
+    /home/operable/cogctl/cogctl chat-handles create
+      --user imbriaco --chat-provider slack --handle imbriaco
 Created imbriaco for slack chat provider
 
 ID             687a1a7a-8723-4ade-9bc3-fb21150e61a5
@@ -52,7 +57,9 @@ $ cat mist.env
   "AWS_ACCESS_KEY_ID": "...",
   "AWS_SECRET_ACCESS_KEY": "..."
 }
-$ docker cp mist.env $(docker-compose ps -q relay):/home/operable/relay/data/command_config/mist/config.json
-$ docker cp mist.cog $(docker-compose ps -q relay):/home/operable/relay/data/pending/
+$ docker cp mist.env \
+    $(docker-compose ps -q relay):/home/operable/relay/data/command_config/mist/config.json
+$ docker cp mist.cog \
+    $(docker-compose ps -q relay):/home/operable/relay/data/pending/
 
 ```
