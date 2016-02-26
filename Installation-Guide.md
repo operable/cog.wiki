@@ -33,6 +33,12 @@ All of our instructions assume that the necessary environment variables are set 
 
 We have a few recommended ways to get up and running with your own Cog instance.
 
+### [Docker](https://github.com/operable/cog/wiki/Docker)
+
+Docker images are available on DockerHub for Cog and Relay. In addition, there's a [docker-compose configuration file](https://github.com/operable/cog/blob/master/docker-compose.yml in the Cog repository that can launch a complete environment.
+
+More information can be found on the [Docker Page](https://github.com/operable/cog/wiki/Docker).
+
 ### EC2 AMI
 
 We have everything you need to run Cog packaged up as an AMI. You'll need the [AWS Command Line Interface](https://aws.amazon.com/cli/) installed. The current AMIs that are available are:
@@ -87,10 +93,6 @@ The examples below use the AMI ID for the us-east-1 region.
    [creating a user for yourself](https://github.com/operable/cog/wiki/Installation-Guide#tell-the-bot-to-listen-to-you)
    and
    [installing a bundle](https://github.com/operable/cog/wiki/Installation-Guide#launch-a-relay-instance-and-install-a-bundle). If you haven't already setup Slack access, you can find [instructions below](https://github.com/operable/cog/wiki/Installation-Guide#connect-the-bot-to-your-chat-room).
-
-### Docker Containers
-
-Coming soon. Note, the Docker configuration in the repositories is very much a work in progress and is unlikely to work without modification. We'll let you know when these are available.
 
 ### Scripted Installation
 
