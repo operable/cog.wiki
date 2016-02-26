@@ -35,7 +35,7 @@ We have a few recommended ways to get up and running with your own Cog instance.
 
 ### [Docker](https://github.com/operable/cog/wiki/Docker)
 
-Docker images are available on DockerHub for Cog and Relay. In addition, there's a [docker-compose configuration file](https://github.com/operable/cog/blob/master/docker-compose.yml in the Cog repository that can launch a complete environment.
+Docker images are available on DockerHub for Cog and Relay. In addition, there's a [docker-compose configuration file](https://github.com/operable/cog/blob/master/docker-compose.yml) in the Cog repository that can launch a complete environment.
 
 More information can be found on the [Docker Page](https://github.com/operable/cog/wiki/Docker).
 
