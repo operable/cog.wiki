@@ -4,8 +4,8 @@ This document details how to install bundles, how to enable and disable them, an
 
 ## TL;DR
 Installing a new command is very simple. We'll discuss the details in a bit, but for the impatient among you, here are the instructions.
-> To install a bundle, place the bundle file inside a Relay's `data/pending` directory.
-> Once it has installed enable the bundle using cogctl like so: `cogctl bundles enable <bundle_name>`.
+> 1. To install a bundle, place the bundle file inside a Relay's `data/pending` directory.
+> 1. Once the bundle is installed make it available to chat users by enabling the bundle using cogctl:`cogctl bundles enable <bundle_name>`.
 
 If you'd like to know more, read on!
 
