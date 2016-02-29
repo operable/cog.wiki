@@ -248,7 +248,7 @@ So we've setup Cog and connected it to our chat room, but to run some commands w
    First we need to create a config file for the mist bundle.
 
    ```
-   ~> mkdir -p relay/command_config/mist
+   ~> mkdir -p relay/data/command_config/mist
    ```
 
    Create a file at `command_config/mist/config.json` that looks like this:
