@@ -4,9 +4,8 @@ This document details how to install bundles, how to enable and disable them, an
 
 ## TL;DR
 Installing a new command is very simple. We'll discuss the details in a bit, but for the impatient among you, here are the instructions.
-> To install a bundle, place the bundle file inside a Relay's `data/pending` directory
-
-Seriously; that's it.
+> To install a bundle, place the bundle file inside a Relay's `data/pending` directory.
+> Once it has installed enable the bundle using cogctl like so: `cogctl bundles enable <bundle_name>`.
 
 If you'd like to know more, read on!
 
@@ -35,7 +34,9 @@ As mentioned above, installation requires placing a bundle file into Relay's `da
 
 # Enabling and Disabling Bundles
 
-Currently, bundles are installed in an **enabled** state, meaning that the bot will route invocations of a bundle's commands to a Relay that is serving it. Bundles may be **disabled** as well. In this state, they still exist in the database, any authorization rules pertaining to the bundle's commands are retained, and any Relays that happen to be serving the bundle will continue to do so, but the bot will not route any invocations. The bundle and its commands still exist, but they've effectively been "unplugged" from chat. Bundles can be disabled quickly and non-destructively, and can just as quickly be re-enabled.
+Currently, bundles are installed in an **disabled** state, meaning that the bot won't route invocations of a bundle's commands until an administrator has explicitly enabled the bundle. Enabling a bundle tells Cog to route invocations of a bundle's commands to Relays where the bundle has been installed.
+
+Bundles may be explicitly disabled as well. In this state, they still exist in the database, any authorization rules pertaining to the bundle's commands are retained, and any Relays that happen to be serving the bundle will continue to do so, but the bot will not route any invocations. The bundle and its commands still exist, but they've effectively been "unplugged" from chat. Bundles can be disabled quickly and non-destructively, and can just as quickly be re-enabled.
 
 You might disable a bundle to quickly shut off a problematic bundle; perhaps you discovered a security hole or performance problems in a custom bundle. More commonly, though, you'll disable a bundle as a prelude to deleting it. In this way, you ensure that there will be no Relays servicing invocations from the bundle's commands when you ultimately delete it.
 
