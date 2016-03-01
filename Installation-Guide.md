@@ -57,7 +57,7 @@ The examples below use the AMI ID for the us-east-1 region.
 
    ```
    ~> INSTANCE_ID=$(aws ec2 run-instances \
-     --image-id ami-02675168 \
+     --image-id $AMI_ID \
      --count 1 \
      --instance-type t2.medium \
      --key-name my-key \
