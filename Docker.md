@@ -2,7 +2,7 @@
 
 * `operable/cog` - cog + cogctl
 * `operable/relay` - relay + relayctl
-* `operable/docker-base` - Base image used by cog and relay. Has dependencies pre-installed where possible
+* `postgres:9.5` - database image used by cog and relay
 
 ## docker-compose
 
@@ -13,7 +13,7 @@ First, set a few environment variables and launch the containers.
 * `SLACK_API_TOKEN` - Exactly what you think
 * `POSTGRES_USER` - Set the user that should be used to contact PostgreSQL
 * `POSTGRES_PASSWORD` - Set the user that should be used to contact PostgreSQL
-* `TAG` - Set a tag to be fetched for the cog and relay instances. 
+* `TAG` - Set a tag to be fetched for the cog and relay instances. Leaving this unset will pull in the latest tag.
 
 ```
 $ export SLACK_API_TOKEN="..." POSTGRES_USER="..." \
