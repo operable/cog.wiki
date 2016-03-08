@@ -10,10 +10,11 @@ A simple docker-compose configuration is in the operable/cog repository. This co
 
 First, set a few environment variables and launch the containers.
 
-* `SLACK_API_TOKEN` - Exactly what you think
 * `POSTGRES_USER` - Set the user that should be used to contact PostgreSQL
 * `POSTGRES_PASSWORD` - Set the user that should be used to contact PostgreSQL
 * `TAG` - Set a tag to be fetched for the cog and relay instances. Leaving this unset will pull in the latest tag.
+* `SLACK_API_TOKEN` - Exactly what you think 
+(Or if you are using the HipChat adapter, set the corresponding environment variables listed in the [Installation page](https://github.com/operable/cog/wiki/Installation-Guide#adapter-specific-environment-variables))
 
 ```
 $ export SLACK_API_TOKEN="..." POSTGRES_USER="..." \
