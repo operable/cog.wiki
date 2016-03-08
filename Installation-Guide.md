@@ -26,8 +26,24 @@ Cog is primarily configured with environment variables. The variables below are 
 All of our instructions assume that the necessary environment variables are set in the shell where the commands are being run.
 
 * `DATABASE_URL`: Points to the Postgres database you plan to use with Cog. Example: `ecto://user:password@host/database_name`
-* `SLACK_API_TOKEN`: The API token that Cog should use when communicating with Slack. Additional directions for creating this token are included below.
 * `ERL_FLAGS="-smp enable"`: If you are running Cog on a server with a single core, you'll need to force Erlang to run in SMP mode in order for some of the features we rely on to work correctly. Setting this environment variable does that.
+
+### Adapter specific environment variables
+**Slack:**
+* `SLACK_API_TOKEN`: The API token that Cog should use when communicating with Slack. Additional directions for creating this token are included below.
+
+**HipChat:**
+* `COG_ADAPTER`: Set this value to `hipchat` (The default is `slack`.)
+* `HIPCHAT_API_TOKEN`: The API tokem that Cog should use when communicating with HipChat.
+* `HIPCHAT_MENTION_NAME`: The short-name for the bot-user that you will use to execute Cog in HipChat
+* `HIPCHAT_XMPP_NICKNAME`: The nickname given to the HipChat bot-user
+* `HIPCHAT_XMPP_SERVER`: The XMPP server that your bot-user should use when connecting with HipChat
+* `HIPCHAT_XMPP_ROOMS`: The fully qualified room where the bot-user will be used. (Example: 123456_cog-bot@conf.hipchat.com)
+* `HIPCHAT_XMPP_PORT`: The XMPP port (Defaults to 5222, if not specified)
+* `HIPCHAT_XMPP_JID`: The XMPP Jabber ID
+* `HIPCHAT_XMPP_PASSWORD`: The bot-user's password.
+
+The XMPP values used for these variables can be found at your HipChat bot-user's account settings page under "XMPP/Jabber Info".
 
 ## Getting up and running
 
