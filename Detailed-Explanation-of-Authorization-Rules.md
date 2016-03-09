@@ -21,9 +21,9 @@ The argument and option portion of the rules begin with the word `"with"`. There
 
 or
 
-```when command is <bundle_name>:<command_name> with option[<come option>] == <some value> must have <bundle_name|site>:<permission_name>```
+```when command is <bundle_name>:<command_name> with option[<some option>] == <some value> must have <bundle_name|site>:<permission_name>```
 
-You may combine these qualifiers such that your rules can as simple or as complicated as you need them to be.
+You may combine these qualifiers such that your rules can be as simple or as complicated as you need them to be.
 
 The following are rule examples with valid argument and option qualifiers:
 "when command is foo:bar with option[delete] == true must have foo:destroy"
@@ -49,11 +49,11 @@ For example, the following are rule examples with valid permission settings:
 
 Site Namespace
 ==============
-The `site` namespace is used when trying to set permissions for a user, group, or role. This does *not* have to be command specific.  You may use site permissions when deciding what group should have permissions to execute certain commands, in specific environments, withing certain groups.
+The `site` namespace is used when trying to set permissions for a user, group, or role. This does *not* have to be command specific.  You may use site permissions when deciding what group should have permissions to execute certain commands, in specific environments, within certain groups.
 
 A user can only create and delete permissions from the site namespace. You cannot delete the permissions that are set on a command.
 
-For example, let's say your organization has an IT group "it", an engineering group "engr", and an QA group "qa". As a result, you have 3 different environments "prod", "test", and "stage". There are certain tasks that can be performed in each environment, but you must belong to the correct group and be operating in the correct environmnet. 
+For example, let's say your organization has an IT group, "it", an engineering group, "engr", and a QA group, "qa". As a result, you have 3 different environments "prod", "test" and "stage". There are certain tasks that can be performed in each environment, but you must belong to the correct group and be operating in the correct environment. 
 
 So we will assume that The IT group operates in "prod", QA in "qa", and Engineering in "staging", though IT should be able to handle certain tasks in all environments such as patch updates and the sort.
 Let's create some example commands: foo:deploy, foo:patch, foo:delete, foo:readlog
