@@ -22,7 +22,7 @@ Non-enforcing commands, however, are immediately available for use once a bundle
 As mentioned above, installation requires placing a bundle file into Relay's `data/pending` directory. There are actually a handful of directories that Relay uses to manage its bundles, of which `data/pending` is just one, and it's useful to become acquainted with them. By default, these directories are located within the Relay project directory, but can be customized via configuration changes. The discussion that follows will speak in terms of the defaults.
 
 * `data/pending`
-  Relay checks the contents of this directory periodically and installs any new bundle files that it finds. If you want to install a bundle, simply place the bundle file (a `.cog` file for a standard bundle, or a `.json` file for a simple bundle) in this directory and within a few seconds (this period is configurable as well), Relay will install it!
+  Relay checks the contents of this directory periodically and installs any new bundle files that it finds. If you want to install a bundle, simply place the bundle file (a `.cog` file for a standard bundle, or a `.yaml` file for a simple bundle) in this directory and within a few seconds (this period is configurable as well), Relay will install it!
 
 * `data/bundles`
   Bundles in this directory are active bundles that have been successfully installed and are actively being served. In the case of standard `.cog` bundles, the decompressed archive are stored here.
