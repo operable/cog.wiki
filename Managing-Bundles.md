@@ -23,6 +23,7 @@ As mentioned above, installation requires placing a bundle file into Relay's `da
 
 * `data/pending`
   Relay checks the contents of this directory periodically and installs any new bundle files that it finds. If you want to install a bundle, simply place the bundle file (a `.cog` file for a standard bundle, or a `.yaml` file for a simple bundle) in this directory and within a few seconds (this period is configurable as well), Relay will install it!
+Note: prior to version 0.3 configs were in `.json`. If you are using one of those earlier versions replace `.yaml` with `.json`.
 
 * `data/bundles`
   Bundles in this directory are active bundles that have been successfully installed and are actively being served. In the case of standard `.cog` bundles, the decompressed archive are stored here.
