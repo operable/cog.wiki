@@ -11,7 +11,7 @@ The `COG_` protected environment variables are used when executing commands. For
   * COG_ARGV_2="baz"
 ```
 
-Options work in a similar manner.  For options Cog sets any options passed to commands as environment variables starting with `COG_OPT_`. Note with options, you must set the options in the `config.yml` file accordingly and the environment variable will use the option name when defining the environment variable. (We'll get to that in a moment.) So if you have the following command, these will be the options set in the Cog environment variable: `mycommand --verbose --force --id=123`.
+Options work in a similar manner.  For options Cog sets any options passed to commands as environment variables starting with `COG_OPT_`. Note with options, you must set the options in the `config.yaml` file accordingly and the environment variable will use the option name when defining the environment variable. (We'll get to that in a moment.) So if you have the following command, these will be the options set in the Cog environment variable: `mycommand --verbose --force --id=123`.
 ```
   * COG_OPTS="verbose,force,id"
   * COG_OPT_VERBOSE="true"
@@ -29,12 +29,13 @@ There are other Cog specific variables that are available for use within any com
   * `COG_PIPELINE_ID`: A string containing the UUID of the pipeline that the command communication is transporting over. Example: "374643c4-3f48-4e60-8c4f-671e3a11c06b".
 
 ## Simple Bundles
+Note: Prior to version 0.3 Cog used json as it's configuration format. If you are using an earlier version just replace yaml file with json.
 
 These are the simplest type of command bundles consisting only of a YAML file. The YAML file has variables that refer to commands that can be executed via an executable that is able to access Cog acceptable environment variables. The executables are not a part of the managed simple bundle, but are managed separately by the system administrator. When executing simple commands, the system administrator should take care to ensure that the executables are where the YAML file expects them to be and that they use the Cog environment variables for accessing arguments and options.
 
-For **simple** bundles, the bundle file used within Cog's Relay is the `config.yml` file. That's it. Very simple. See the bottom section for details of the fields that are included in the file.
+For **simple** bundles, the bundle file used within Cog's Relay is the `config.yaml` file. That's it. Very simple. See the bottom section for details of the fields that are included in the file.
 
-For example, here is an example of what a secured_ping.yml file would look like. The `secured_ping.sh` script is placed in `/path/to/` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not a part of the bundle, so an administrator can change the script as much as they need without restarting any Cog process, given that they don't change the inputs that are expected in the command.
+For example, here is an example of what a secured_ping.yaml file would look like. The `secured_ping.sh` script is placed in `/path/to/` so that the script can be executed by Cog. The script also contains code that accesses the `COG_ARGV_0` environment variable in order to execute pinging to the given host. Remember the script is not a part of the bundle, so an administrator can change the script as much as they need without restarting any Cog process, given that they don't change the inputs that are expected in the command.
 ```
 ---
 commands:
@@ -57,8 +58,9 @@ permissions: []
 There are more [sample simple command bundles](https://github.com/operable/sample_simple_bundle) located in a separate repository.
 
 ## Standard Bundles
+Note: Prior to version 0.3 Cog's config file format was json. If you are using one of the earlier versions just replace `config.yaml` with `config.json`.
 
-**Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a YAML file. Standard bundles do include a `config.yml` file that describes the bundle (just like the Simple bundle) as well as a `manifest.json` that describes what files are in the bundle. Remember these commands are managed under Relay and as a result, the working directory for the commands in this type of bundle is set within Relay. 
+**Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a YAML file. Standard bundles do include a `config.yaml` file that describes the bundle (just like the Simple bundle) as well as a `manifest.json` that describes what files are in the bundle. Remember these commands are managed under Relay and as a result, the working directory for the commands in this type of bundle is set within Relay. 
 
 The basic directory structure may looking something like the following after generating the `.cog` file:
 ```
@@ -75,13 +77,13 @@ my_cog_bundle
   │   └── my_cog_bundle_script.sh
   ├── Makefile
   ├── my_cog_bundle.cog
-  ├── config.yml
+  ├── config.yaml
   └── manifest.json
 ```
 
 ### Generating a `.cog` Bundle File
 
-For **standard** bundles, the bundle file must be generated and have the `.cog` extension. The .cog bundle file is a zip file containing the commands scripts, libraries, install scripts, `manifest.json` and `config.yml` files. This `.cog` file is the bundle file that is placed in Relay in order to install bundles.
+For **standard** bundles, the bundle file must be generated and have the `.cog` extension. The .cog bundle file is a zip file containing the commands scripts, libraries, install scripts, `manifest.json` and `config.yaml` files. This `.cog` file is the bundle file that is placed in Relay in order to install bundles.
 
 The files in the commands, scripts, and bin directories are all at the discretion of the command writer.
 
@@ -113,13 +115,13 @@ The `manifest.json` file consists of the list of file paths and their sha256 che
 }
 ```
 
-The `config.yml` is of the same format for standard commands as they are for simple commands. See the following section for details of the fields that are included in the file.
+The `config.yaml` is of the same format for standard commands as they are for simple commands. See the following section for details of the fields that are included in the file.
 
 Both files should be validated to ensure that they are correctly formatted JSON and YAML before zipping all the files into a `.cog` bundle file.
 
 The [Mist](https://github.com/operable/mist) repository is an example of a standard type of bundle. It executes AWS EC2 and S3 commands.
 
-## Description of `config.yml` fields
+## Description of `config.yaml` fields
 
 Here is a layout of the possible fields in the required YAML file and how you use them.
 * "bundle": string; The general bundle information
