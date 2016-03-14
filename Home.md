@@ -3,7 +3,7 @@
 </div>
 
 <div align="center">
-<img src="https://operable.github.io/images/CogLanded.jpg"
+<img src="https://operable.github.io/images/CogLanded2.jpg"
  alt="Cog Logo" style="display: block; margin-left: auto; margin-right: auto" title="Cog"/>
 </div>
 
