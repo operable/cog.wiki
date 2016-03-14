@@ -29,7 +29,7 @@ There are other Cog specific variables that are available for use within any com
   * `COG_PIPELINE_ID`: A string containing the UUID of the pipeline that the command communication is transporting over. Example: "374643c4-3f48-4e60-8c4f-671e3a11c06b".
 
 ## Simple Bundles
-Note: Prior to version 0.3 Cog used json as it's configuration format. If you are using an earlier version just replace yaml file with json.
+Note: Prior to version 0.3 Cog used json as it's configuration format. If you are using an earlier version just replace yaml config file with json.
 
 These are the simplest type of command bundles consisting only of a YAML file. The YAML file has variables that refer to commands that can be executed via an executable that is able to access Cog acceptable environment variables. The executables are not a part of the managed simple bundle, but are managed separately by the system administrator. When executing simple commands, the system administrator should take care to ensure that the executables are where the YAML file expects them to be and that they use the Cog environment variables for accessing arguments and options.
 
