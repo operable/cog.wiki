@@ -200,7 +200,7 @@ who you are and run a command.
    ```
    ~/cogctl> ./cogctl chat-handles create \
      --user "vanstee" \
-     --chat-provider "Slack" \
+     --chat-provider "slack" \
      --handle "vanslack"
    ```
 
