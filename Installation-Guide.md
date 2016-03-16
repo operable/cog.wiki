@@ -49,6 +49,12 @@ The XMPP values used for these variables can be found at your HipChat bot-user's
 
 We have a few recommended ways to get up and running with your own Cog instance.
 
+* [Docker](#docker)
+* [EC2 AMI](#ec2-ami)
+* [Scripted Installation](#scripted-installation)
+* [Manual Installation](#manual-installation)
+
+
 ### [Docker](https://github.com/operable/cog/wiki/Docker)
 
 Docker images are available on DockerHub for Cog and Relay. In addition, there's a [docker-compose configuration file](https://github.com/operable/cog/blob/master/docker-compose.yml) in the Cog repository that can launch a complete environment.
