@@ -12,15 +12,17 @@ First, you will need to set the `$RELAY_DATA_DIR` environment variable. This var
 
 ## Directory Structure of Command Configuration
 
-The directory structure for `$RELAY_DATA_DIR/command_config`, should be setup such that you can add directory names that are the equivalent to the names of any bundles that you have installed that require a command configuration file. In this directory, place a `config.json` file containing all key-value pairs of the necessary information needed for execution. The directory and `config.json` file are only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit the entire structure.
+Note: Prior to version 0.3.0 config files were in json. If you are using an earlier version make sure to convert your yaml configs to json.
+
+The directory structure for `$RELAY_DATA_DIR/command_config`, should be setup such that you can add directory names that are the equivalent to the names of any bundles that you have installed that require a command configuration file. In this directory, place a `config.yaml` file containing all key-value pairs of the necessary information needed for execution. The directory and `config.yaml` file are only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit the entire structure.
 
 For example, for a hypothetical `github` bundle, you will have a `github` directory under the `$RELAY_DATA_DIR` directory. Remember, there's no need for the bundle directory or file if there is no need for any command execution configuration. Notice how there is no `operable` directory listed in this example.
 ```
 my_command_config_dir
   ├── github
-  │   └── config.json
+  │   └── config.yaml
   └── mist
-      └── config.json
+      └── config.yaml
 ```
 
 When setting permissions on the directory and files, please be sure the permissions are set such that the configuration files are readable by the user executing Cog's Relay servers.
@@ -29,16 +31,17 @@ Keep in mind that these configuration files will possibly contain passwords and 
 
 ## Contents
 
-The contents of the `config.json` file should contain all key-value pairs of any necessary information required for command execution. Any configuration items that start with the prefix `COG_` will be filtered out and not used. `COG_` is a protected namespace. All configuration items placed in the configuration file will be injected into and made available in **every** command of the bundle. This means that if there is a command configuration file for a bundle, every command in that bundle, whether or not the data is needed for the command, will have access to that data.
+The contents of the `config.yaml` file should contain all key-value pairs of any necessary information required for command execution. Any configuration items that start with the prefix `COG_` will be filtered out and not used. `COG_` is a protected namespace. All configuration items placed in the configuration file will be injected into and made available in **every** command of the bundle. This means that if there is a command configuration file for a bundle, every command in that bundle, whether or not the data is needed for the command, will have access to that data.
 
-If you have a `config.json` file that is empty, no problem, no configuration will be injected just as if it didn't exist in the first place.
+If you have a `config.yaml` file that is empty, no problem, no configuration will be injected just as if it didn't exist in the first place.
 
-The information stored in the command configuration files are accessed by the bundled commands using environment variables. The command pulls from the file directly and uses that information in the execution of the command. All data set in the command execution configuration files takes precedence over other environment variables. For example, if the AWS keys listed in the example below were also environment variables, the keys used in the `config.json` file would take precedence over the set environment variables.
+The information stored in the command configuration files are accessed by the bundled commands using environment variables. The command pulls from the file directly and uses that information in the execution of the command. All data set in the command execution configuration files takes precedence over other environment variables. For example, if the AWS keys listed in the example below were also environment variables, the keys used in the `config.yaml` file would take precedence over the set environment variables.
 
-Example contents of a `config.json` file:
+Example contents of a `config.yaml` file:
 ```
-{"AWS_ACCESS_KEY_ID": "ABCDEFGHIJKLMNOPQRST",
- "AWS_SECRET_ACCESS_KEY": "U/nV0+l/Some0Obvious1Fake2Key3For4AWS5"}
+---
+AWS_ACCESS_KEY_ID: ABCDEFGHIJKLMNOPQRST
+AWS_SECRET_ACCESS_KEY: U/nV0+l/Some0Obvious1Fake2Key3For4AWS5
 ```
 
-Need to update the `config.json` file between command executions? No problem. Just update the file and execute your command again. There is no need for a restart of any service or process.
+Need to update the `config.yaml` file between command executions? No problem. Just update the file and execute your command again. There is no need for a restart of any service or process.
