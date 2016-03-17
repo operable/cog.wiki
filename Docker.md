@@ -55,12 +55,12 @@ You can also install bundles. Here's an example of what installing the cog-bundl
 
 ```
 $ cat mist.env
-{
-  "AWS_ACCESS_KEY_ID": "...",
-  "AWS_SECRET_ACCESS_KEY": "..."
-}
+---
+AWS_ACCESS_KEY_ID: ...
+AWS_SECRET_ACCESS_KEY: ...
+
 $ docker cp mist.env \
-    $(docker-compose ps -q relay):/home/operable/relay/data/command_config/mist/config.json
+    $(docker-compose ps -q relay):/home/operable/relay/data/command_config/mist/config.yaml
 $ docker cp mist.cog \
     $(docker-compose ps -q relay):/home/operable/relay/data/pending/
 
