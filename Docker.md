@@ -65,3 +65,4 @@ $ docker cp mist.cog \
     $(docker-compose ps -q relay):/home/operable/relay/data/pending/
 
 ```
+Note: Prior to version 0.3.0 configs were in json. If you are using an earlier version just convert the yaml to json.
