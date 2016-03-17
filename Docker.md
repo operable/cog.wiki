@@ -13,6 +13,7 @@ First, set a few environment variables and launch the containers.
 * `POSTGRES_USER` - Set the user that should be used to contact PostgreSQL
 * `POSTGRES_PASSWORD` - Set the user that should be used to contact PostgreSQL
 * `TAG` - Set a tag to be fetched for the cog and relay instances. Leaving this unset will pull in the latest tag.
+* `COG_ADAPTER` - This identifies the adapter you want to use. Currently `slack` or `hipchat`
 * `SLACK_API_TOKEN` - Exactly what you think 
 (Or if you are using the HipChat adapter, set the corresponding environment variables listed in the [Installation page](https://github.com/operable/cog/wiki/Installation-Guide#adapter-specific-environment-variables))
 
