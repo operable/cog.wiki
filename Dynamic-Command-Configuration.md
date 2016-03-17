@@ -12,7 +12,7 @@ First, you will need to set the `$RELAY_DATA_DIR` environment variable. This var
 
 ## Directory Structure of Command Configuration
 
-Note: Prior to version 0.3.0 config files were in json. If you are using an earlier version make sure to convert your yaml configs to json.
+Note: Prior to version `0.3.0` config files were in json. If you are using an earlier version make sure to convert your yaml configs to json.
 
 The directory structure for `$RELAY_DATA_DIR/command_config`, should be setup such that you can add directory names that are the equivalent to the names of any bundles that you have installed that require a command configuration file. In this directory, place a `config.yaml` file containing all key-value pairs of the necessary information needed for execution. The directory and `config.yaml` file are only necessary if you need to access additional information for a command or group of commands. Otherwise, you may omit the entire structure.
 
