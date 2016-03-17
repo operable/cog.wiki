@@ -13,8 +13,9 @@ Cog installation consists of three main components:
 * Cog and Relay are Elixir applications, and have the following dependencies:
   * Elixir 1.2
   * Erlang 18
-    * Note: Erlang _must_ be compiled with the `--enable-dirty-schedulers` flag.
+    * Note: If using Cog prior to version 0.3.0, erlang _must_ be compiled with the `--enable-dirty-schedulers` flag.
   * libsodium 1.0.8
+    * Note: libsodium is only required if using a Cog version prior to 0.3.0.
 * Postgres 9.4 or later. While earlier versions of Postgres may work, all of our development and testing is currently against 9.4 and 9.5.
 * Recommended Extensions:
   * [Goon](https://github.com/alco/goon/releases) - Not strictly a requirement, but Relay will make use of Goon if it is available, and will have improved support for handling error conditions when commands don't behave correctly.
@@ -27,6 +28,7 @@ All of our instructions assume that the necessary environment variables are set 
 
 * `DATABASE_URL`: Points to the Postgres database you plan to use with Cog. Example: `ecto://user:password@host/database_name`
 * `ERL_FLAGS="-smp enable"`: If you are running Cog on a server with a single core, you'll need to force Erlang to run in SMP mode in order for some of the features we rely on to work correctly. Setting this environment variable does that.
+  * Note: The SMP mode requirement is only applicable to Cog versions prior to 0.3.0.
 
 ### Adapter specific environment variables
 **Slack:**
@@ -143,6 +145,7 @@ We've built a script that can help you verify dependencies and configure Cog on 
 
 If you're seeing an error about dirty schedulers, you'll have to recompile
 erlang with the `--with-dirty-schedulers` flag.
+Note: dirty schedulers were required in Cog versions prior to 0.3.0
 
 #### Connect the bot to your chat room
 
@@ -277,11 +280,13 @@ So we've setup Cog and connected it to our chat room, but to run some commands w
    ~> mkdir -p relay/data/command_config/mist
    ```
 
-   Create a file at `command_config/mist/config.json` that looks like this:
+   Create a file at `command_config/mist/config.yaml` that looks like this:
+   Note: Prior to version 0.3.0 configs were in json
 
    ```
-   {"AWS_ACCESS_KEY_ID": "ABCDEFGHIJKLMNOPQRST",
-    "AWS_SECRET_ACCESS_KEY": "U/nV0+l/Some0Obvious1Fake2Key3For4AWS5"}
+   ---
+   AWS_ACCESS_KEY_ID: ABCDEFGHIJKLMNOPQRST
+   AWS_SECRET_ACCESS_KEY: U/nV0+l/Some0Obvious1Fake2Key3For4AWS5
    ```
 
    To learn more about command config read our page on [[Dynamic Command Configuration|Dynamic-Command-Configuration]].
