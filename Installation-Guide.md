@@ -24,8 +24,6 @@ Cog is primarily configured with environment variables. The variables below are 
 All of our instructions assume that the necessary environment variables are set in the shell where the commands are being run.
 
 * `DATABASE_URL`: Points to the Postgres database you plan to use with Cog. Example: `ecto://user:password@host/database_name`
-* `ERL_FLAGS="-smp enable"`: If you are running Cog on a server with a single core, you'll need to force Erlang to run in SMP mode in order for some of the features we rely on to work correctly. Setting this environment variable does that.
-  * Note: The SMP mode requirement is only applicable to Cog versions prior to 0.3.0.
 
 ### Adapter specific environment variables
 **Slack:**
@@ -139,10 +137,6 @@ We've built a script that can help you verify dependencies and configure Cog on 
    ```
    ~/cog> make setup
    ```
-
-If you're seeing an error about dirty schedulers, you'll have to recompile
-erlang with the `--with-dirty-schedulers` flag.
-Note: dirty schedulers were required in Cog versions prior to 0.3.0
 
 #### Connect the bot to your chat room
 
