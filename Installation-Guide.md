@@ -77,7 +77,7 @@ The examples below use the AMI ID for the us-east-1 region.
    is different you will need to adjust the arguments accordingly.
 
    ```
-   AMI_ID="ami-41c0fe2b"
+   AMI_ID="ami-156e6d7f"
    KEYPAIR="my-keypair"
    SECURITY_GROUP="sg-XXXXXXX"
 
