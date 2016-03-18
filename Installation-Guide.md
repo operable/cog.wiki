@@ -13,9 +13,6 @@ Cog installation consists of three main components:
 * Cog and Relay are Elixir applications, and have the following dependencies:
   * Elixir 1.2
   * Erlang 18
-    * Note: If using Cog prior to version 0.3.0, erlang _must_ be compiled with the `--enable-dirty-schedulers` flag.
-  * libsodium 1.0.8
-    * Note: libsodium is only required if using a Cog version prior to 0.3.0.
 * Postgres 9.4 or later. While earlier versions of Postgres may work, all of our development and testing is currently against 9.4 and 9.5.
 * Recommended Extensions:
   * [Goon](https://github.com/alco/goon/releases) - Not strictly a requirement, but Relay will make use of Goon if it is available, and will have improved support for handling error conditions when commands don't behave correctly.
