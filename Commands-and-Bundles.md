@@ -97,12 +97,12 @@ Bundles may take one of two forms. The first, which we'll call a [standard](http
 
 ```
 my_bundle
-  ├── config.json
+  ├── config.yaml
   ├── manifest.json
   └── <other files and directories as needed>
 ```
 
-The other form of bundle is a [simple](https://github.com/operable/cog/wiki/Building-Command-Bundles#simple-bundles) bundle, which is essentially just the `config.json` file from the "standard" bundle. This form of bundle can be used to expose executables that are already on the system path, which may be installed "out of band", using OS packages, standard configuration management routes, etc.
+The other form of bundle is a [simple](https://github.com/operable/cog/wiki/Building-Command-Bundles#simple-bundles) bundle, which is essentially just the `config.yaml` file from the "standard" bundle. This form of bundle can be used to expose executables that are already on the system path, which may be installed "out of band", using OS packages, standard configuration management routes, etc.
 
-It should be noted that "simple" bundles can still be configured to accept arguments and options, but these will be exposed to the command code via [environment variables](https://github.com/operable/cog/wiki/Building-Command-Bundles#what-is-a-cog-acceptable-environment-variable). The `config.json` file thus serves to describe the command to Cog, to ensure that the proper permissions and rules are in place for the use of the command, and to instruct Cog how to interpret and expose invocation options to the command.
+It should be noted that "simple" bundles can still be configured to accept arguments and options, but these will be exposed to the command code via [environment variables](https://github.com/operable/cog/wiki/Building-Command-Bundles#what-is-a-cog-acceptable-environment-variable). The `config.yaml` file thus serves to describe the command to Cog, to ensure that the proper permissions and rules are in place for the use of the command, and to instruct Cog how to interpret and expose invocation options to the command.
 
