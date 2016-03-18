@@ -14,7 +14,7 @@ Powerful access control means you can collaborate around even the most sensitive
 
 Keep up to date on all things Cog by following Operable on [Twitter]. Also, contact us at anytime via <info@operable.io>.
 
-**Current version:** V0.2 - Public Alpha
+**Current version:** V0.3
 
 ## Welcome!
 
