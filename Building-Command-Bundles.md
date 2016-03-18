@@ -29,7 +29,6 @@ There are other Cog specific variables that are available for use within any com
   * `COG_PIPELINE_ID`: A string containing the UUID of the pipeline that the command communication is transporting over. Example: "374643c4-3f48-4e60-8c4f-671e3a11c06b".
 
 ## Simple Bundles
-Note: Prior to version 0.3 Cog used json as it's configuration format. If you are using an earlier version just replace yaml config file with json.
 
 These are the simplest type of command bundles consisting only of a YAML file. The YAML file has variables that refer to commands that can be executed via an executable that is able to access Cog acceptable environment variables. The executables are not a part of the managed simple bundle, but are managed separately by the system administrator. When executing simple commands, the system administrator should take care to ensure that the executables are where the YAML file expects them to be and that they use the Cog environment variables for accessing arguments and options.
 
@@ -58,7 +57,6 @@ permissions: []
 There are more [sample simple command bundles](https://github.com/operable/sample_simple_bundle) located in a separate repository.
 
 ## Standard Bundles
-Note: Prior to version 0.3 Cog's config file format was json. If you are using one of the earlier versions just replace `config.yaml` with `config.json`.
 
 **Standard** bundles are much like **simple** bundles, but they are packaged as an archive that can include scripts, libraries, ... whatever you need in order to execute the desired commands - so it's a bit more than just a YAML file. Standard bundles do include a `config.yaml` file that describes the bundle (just like the Simple bundle) as well as a `manifest.json` that describes what files are in the bundle. Remember these commands are managed under Relay and as a result, the working directory for the commands in this type of bundle is set within Relay. 
 
