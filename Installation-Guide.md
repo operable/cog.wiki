@@ -62,9 +62,10 @@ More information can be found on the [Docker Page](https://github.com/operable/c
 
 We have everything you need to run Cog packaged up as an AMI. You'll need the [AWS Command Line Interface](https://aws.amazon.com/cli/) installed. The current AMIs that are available are:
 
-* us-east-1: `ami-0b7b7861`
-* us-west-1: `ami-1c66147c`
-* us-west-2: `ami-657b9205`
+* Version 0.3.1
+  * us-east-1: `ami-2f1e1245`
+  * us-west-1: `ami-77fc8e17`
+  * us-west-2: `ami-6e71990e`
 
 The examples below use the AMI ID for the us-east-1 region. 
 
