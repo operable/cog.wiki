@@ -1,6 +1,6 @@
 Cog v0.3.1
 
-Updates for [0.4.0](#Command-Pipelines-0.4)
+Updates for [0.4.0](https://github.com/operable/cog/wiki/Command-Pipelines-0.4)
 
 Piping the output of one command into another is a staple of the Unix command-line experience. It enables the "Unix Philosophy" of having simple tools that do one thing and do it well, allowing users to construct processing pipelines to do complex tasks using simple building blocks.
 
