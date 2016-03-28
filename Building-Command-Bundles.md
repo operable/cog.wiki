@@ -1,6 +1,6 @@
 Cog v0.3.1
 
-updates for [0.4.0](https://github.com/operable/cog/wiki/Building-Command-Bundles-0.4)
+Updates for [0.4.0](https://github.com/operable/cog/wiki/Building-Command-Bundles-0.4)
 
 Now that you know what a Cog bundle is, how do you build one? There are two different types of command bundles: **simple** and **standard**. Bundles can be written using any language of choice. Languages that have been tested so far: Python and Ruby, but feel free to explore with others. Bundles all have access to the Cog acceptable environment variables. 
 
