@@ -1,4 +1,4 @@
-For Cog v0.3.1
+Cog v0.3.1
 
 Piping the output of one command into another is a staple of the Unix command-line experience. It enables the "Unix Philosophy" of having simple tools that do one thing and do it well, allowing users to construct processing pipelines to do complex tasks using simple building blocks.
 
